@@ -1,12 +1,180 @@
 <!--
   titulo: Biblio-Interactiva | Biblioteca Popular Edgar Morisoli
-  descripcion: Un espacio para explorar la biblioteca de forma interactiva: recorrido virtual 360°, juegos y actividades.
+  descripcion: Un espacio para explorar la biblioteca de forma interactiva: cuentos y clásicos para leer en línea, recorrido virtual 360°, juegos y actividades.
 -->
     <section class="border-b border-biblio-pistachio dark:border-biblio-moss banda-titulo">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:py-12">
         <h1 class="font-display text-4xl font-bold sm:text-5xl">Biblio-Interactiva</h1>
         <p class="mt-4 max-w-2xl text-biblio-pistachio">Un espacio para explorar la biblioteca de forma interactiva.</p>
       </div>
+    </section>
+
+    <!-- LECTURAS EN LÍNEA
+         Las tarjetas salen de la planilla de lecturas (HOJA_LECTURAS_CSV en
+         src/datos/sitio.js) y las arma public/js/lecturas.js. Cada una abre
+         el PDF de Drive en el visor de abajo (#visor-lectura). -->
+    <section id="leer-en-linea" aria-labelledby="lecturas-titulo" class="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+      <p class="section-kicker">Para leer</p>
+      <h2 id="lecturas-titulo" class="section-title">Cuentos y clásicos en línea</h2>
+      <p class="section-lead">
+        Cuentos, novelas, poesía, teatro y ensayos para leer desde acá, sin descargar nada ni crear una cuenta.
+        Tocá un libro y se abre el visor de lectura.
+      </p>
+
+      <!-- Accesos a cada categoría. lecturas.js arma un enlace por categoría de
+           la planilla, en el orden en que aparecen. Queda fijo debajo del
+           encabezado mientras se recorre la sección (top-[4.5rem] = alto del
+           encabezado) y marca la categoría que se está viendo. -->
+      <nav id="lecturas-categorias" aria-label="Categorías de lecturas"
+           class="sticky top-[4.5rem] z-30 -mx-4 mt-8 hidden border-b border-biblio-pistachio/60 bg-biblio-paper/95 px-4 py-3 backdrop-blur-sm dark:border-biblio-moss dark:bg-biblio-charcoal/95">
+        <ul data-categorias-lista class="flex gap-2 overflow-x-auto whitespace-nowrap [scrollbar-width:none]"></ul>
+      </nav>
+
+      <!-- Aviso que aparece sólo si falla la conexión con la planilla. -->
+      <p id="lecturas-aviso" class="card mt-8 hidden border-biblio-sage text-sm" role="status">
+        No pudimos conectarnos con la planilla de lecturas. Te mostramos las que ya teníamos cargadas.
+      </p>
+
+      <!-- Si la planilla no tiene ninguna obra activa. -->
+      <div id="lecturas-vacio" class="card-proximamente mt-10 hidden" role="status">
+        <p class="badge-proximamente">Próximamente</p>
+        <p class="mt-3 max-w-2xl text-sm text-biblio-charcoal dark:text-biblio-pistachio">
+          Estamos preparando cuentos y clásicos para leer en línea. Mientras tanto, te esperamos en la biblioteca.
+        </p>
+      </div>
+
+      <!-- Bloques de carga con la proporción de las tarjetas reales (tapa 2:3). -->
+      <div id="lecturas-skeleton" class="relative mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+        <div class="skeleton aspect-[2/3]"></div>
+        <div class="skeleton aspect-[2/3]"></div>
+        <div class="skeleton hidden aspect-[2/3] md:block"></div>
+        <div class="skeleton hidden aspect-[2/3] lg:block"></div>
+        {{LOADER_LIBRO}}
+      </div>
+
+      <!-- Una sección por categoría (columna "categoria" de la hoja). -->
+      <div id="lecturas-grid" class="mt-10"></div>
+
+      <!-- Sección de una categoría. Muestra las primeras obras y un botón para
+           ver el resto: con más de cien libros, la página entera de tarjetas
+           sería demasiado larga para recorrerla en el celular.
+           scroll-mt: al saltar a una sección, el navegador ya deja el alto del
+           encabezado (scroll-padding-top de html, en input.css); esto suma el
+           de la barra de categorías. -->
+      <template id="tpl-categoria">
+        <section class="mt-14 scroll-mt-[4.5rem] first:mt-0" data-categoria-seccion>
+          <div class="flex items-baseline justify-between gap-4 border-b border-biblio-pistachio/60 pb-3 dark:border-biblio-moss">
+            <h3 data-categoria-titulo class="font-display text-2xl font-bold text-biblio-moss sm:text-3xl dark:text-biblio-paper"></h3>
+            <p data-categoria-cantidad class="muted shrink-0 text-sm"></p>
+          </div>
+          <ul data-categoria-grilla class="mt-6 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4"></ul>
+          <div data-categoria-mas class="mt-6 flex justify-center">
+            <button type="button" class="btn btn-secondary" aria-expanded="false"></button>
+          </div>
+        </section>
+      </template>
+
+      <!-- Tarjeta de una obra. Cada data-* es una columna de la hoja:
+             data-titulo → titulo        data-autor       → autor
+             data-descripcion → descripcion
+             (la categoría es el título de la sección, no va en la tarjeta)
+             data-portada → portada_url (vacía = primera página del PDF;
+                            si tampoco carga, queda la tapa de diseño)
+             data-leer → pdf_url (sólo se usa el ID del archivo de Drive)
+           Si una celda viene vacía, lecturas.js saca el elemento.
+           El botón está en el título y su ::after cubre toda la tarjeta:
+           se puede tocar en cualquier parte y el lector de pantalla anuncia
+           un solo control. -->
+      <template id="tpl-lectura">
+        <li class="h-full">
+          <article class="card card-hover group relative flex h-full flex-col overflow-hidden border-biblio-pistachio/50 p-0 focus-within:ring-2 focus-within:ring-biblio-moss dark:border-biblio-moss dark:focus-within:ring-biblio-pistachio">
+            <div class="relative aspect-[2/3] w-full overflow-hidden border-b border-biblio-pistachio/40 bg-biblio-pistachio/25 dark:border-biblio-moss dark:bg-biblio-card-dark">
+              <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                   class="invisible absolute inset-0 z-10 h-full w-full bg-white object-cover object-top transition-transform duration-300 group-hover:scale-105">
+              <!-- Tapa de diseño: se ve mientras carga la imagen o si no hay. -->
+              <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 p-4 text-left dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark" aria-hidden="true">
+                <div class="flex items-center justify-between opacity-70">
+                  <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                    <path d="M6 2v20"></path>
+                  </svg>
+                  <span class="text-[10px] font-semibold tracking-wider text-biblio-moss uppercase dark:text-biblio-pistachio">Digital</span>
+                </div>
+                <div>
+                  <span data-tapa-titulo class="block line-clamp-3 font-display text-sm leading-snug font-bold text-biblio-moss sm:text-base dark:text-biblio-paper"></span>
+                  <span data-tapa-autor class="mt-1 block line-clamp-2 text-xs text-biblio-charcoal dark:text-biblio-pistachio"></span>
+                </div>
+                <div class="border-t border-biblio-sage/30 pt-1 text-[9px] tracking-wider text-biblio-sage-oscuro uppercase dark:text-biblio-moss-claro">
+                  Biblioteca Edgar Morisoli
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-1 flex-col p-4">
+              <p class="mb-2 inline-flex items-center gap-1.5 self-start rounded-full bg-biblio-moss px-2.5 py-1 text-[10px] font-semibold tracking-wide text-biblio-paper whitespace-nowrap uppercase dark:bg-biblio-pistachio dark:text-biblio-charcoal">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                <!-- En celular la tarjeta es angosta: queda "Disponible" (la tapa ya dice "Digital"). -->
+                <span><span class="hidden sm:inline">Digital </span>disponible</span>
+              </p>
+              <h3 class="font-display text-sm leading-tight font-semibold text-biblio-charcoal sm:text-base dark:text-biblio-paper">
+                <button type="button" data-leer aria-haspopup="dialog"
+                        class="text-left after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:outline-none">
+                  <span class="sr-only">Leer </span><span data-titulo></span>
+                </button>
+              </h3>
+              <p data-autor class="muted mt-1 text-xs"></p>
+              <p data-descripcion class="mt-2 line-clamp-3 text-xs text-biblio-charcoal dark:text-biblio-pistachio"></p>
+              <span class="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-biblio-moss underline-offset-4 group-hover:underline dark:text-biblio-pistachio" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path></svg>
+                Leer ahora
+              </span>
+            </div>
+          </article>
+        </li>
+      </template>
+
+      <!-- Visor de lectura: <dialog> nativo (Escape, foco atrapado y fondo
+           inerte vienen del navegador). lecturas.js carga el PDF al abrir y
+           lo descarga al cerrar. Sin sandbox a propósito: el visor de Drive
+           necesita sus scripts y su propio origen, y al ser de otro dominio
+           igual no puede tocar nada de esta página. -->
+      <dialog id="visor-lectura" class="visor-lectura" aria-labelledby="visor-titulo">
+        <div class="flex h-full flex-col">
+          <div class="flex items-center gap-3 border-b border-biblio-pistachio/60 px-4 py-3 sm:px-6 dark:border-biblio-moss">
+            <svg class="hidden h-8 w-8 shrink-0 text-biblio-sage sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-semibold tracking-[0.2em] text-biblio-moss uppercase dark:text-biblio-pistachio">Visor de lectura</p>
+              <h2 id="visor-titulo" tabindex="-1" class="truncate font-display text-lg leading-tight font-bold text-biblio-moss outline-none sm:text-xl dark:text-biblio-paper"></h2>
+              <p data-visor-autor class="muted truncate text-sm"></p>
+            </div>
+            <a data-visor-drive href="#" target="_blank" rel="noopener" class="btn btn-secondary hidden md:inline-flex">
+              Abrir en pestaña nueva
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+            </a>
+            <button type="button" data-cerrar-visor class="icon-btn shrink-0" aria-label="Cerrar visor de lectura">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+
+          <div class="relative flex-1 bg-biblio-pistachio/30 dark:bg-biblio-charcoal">
+            <div id="visor-cargando" class="absolute inset-0">
+              {{LOADER_LIBRO}}
+            </div>
+            <iframe data-visor-iframe title="Visor de lectura" class="invisible relative z-10 h-full w-full border-0"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+          <!-- En celular el visor embebido queda chico: el PDF entero, en Drive. -->
+          <div class="border-t border-biblio-pistachio/60 p-3 md:hidden dark:border-biblio-moss">
+            <a data-visor-drive href="#" target="_blank" rel="noopener" class="btn btn-primary w-full">
+              Abrir en pantalla completa
+              <span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <section id="recorrido-virtual" aria-labelledby="recorrido-titulo" class="mx-auto max-w-7xl px-4 py-16 sm:py-20">

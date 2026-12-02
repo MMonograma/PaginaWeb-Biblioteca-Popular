@@ -38,6 +38,11 @@ if (document.getElementById("visor-360")) {
   import("./recorrido.js").then((m) => m.iniciarRecorrido());
 }
 
+// Lecturas en línea con visor de PDF (solo en biblio-interactiva)
+if (document.getElementById("lecturas-grid")) {
+  import("./lecturas.js").then((m) => m.cargarLecturas());
+}
+
 // Talleres (Inicio y Talleres)
 const tieneTalleresDestacados = document.getElementById("talleres-destacados");
 const tieneTalleresGrid = document.getElementById("talleres-grid");

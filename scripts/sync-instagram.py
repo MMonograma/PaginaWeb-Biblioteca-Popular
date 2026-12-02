@@ -200,13 +200,18 @@ def main() -> None:
     sesion.headers["User-Agent"] = "biblioteca-morisoli-sync/3.0"
 
     validas = []
+    vistos = set()
     for pub in traer_publicaciones(sesion, url_feed):
         codigo = shortcode_de(pub)
         fecha = leer_fecha(pub.get("timestamp"))
-        if codigo and fecha:
-            validas.append((fecha, codigo, pub))
-        else:
+        if not (codigo and fecha):
             avisar(f"Se salteó una publicación sin enlace o fecha válidos (id {pub.get('id')!r}).")
+            continue
+        # Dos entradas con el mismo shortcode pisarían la misma foto.
+        if codigo in vistos:
+            continue
+        vistos.add(codigo)
+        validas.append((fecha, codigo, pub))
 
     if not validas:
         fallar("El feed de Behold no trajo publicaciones. No se tocó noticias.json.")
@@ -218,11 +223,7 @@ def main() -> None:
     ARCHIVO_JSON.parent.mkdir(parents=True, exist_ok=True)
 
     noticias = []
-    vistos = set()
     for fecha_utc, codigo, pub in validas:
-        if codigo in vistos:
-            continue
-        vistos.add(codigo)
         fecha = fecha_utc.astimezone(ARGENTINA)
         foto = DIR_FOTOS / f"{codigo}.jpg"
         # El shortcode no cambia: si la foto ya está, no se vuelve a bajar.

@@ -32,11 +32,37 @@ export function urlDeImagen(valor) {
   const texto = String(valor ?? "").trim();
   if (!texto) return "";
 
-  const drive = texto.match(/^https?:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/i);
-  if (drive) return `https://lh3.googleusercontent.com/d/${drive[1]}`;
+  const id = idDeDrive(texto);
+  if (id) return `https://lh3.googleusercontent.com/d/${id}`;
 
   return esImagenSegura(texto) ? texto : "";
 }
+
+/**
+ * ID de un archivo de Google Drive, sacado del enlace que da "Compartir".
+ * Acepta las mismas formas que urlDeImagen() y también el ID suelto
+ * (alguien puede pegar sólo eso en la planilla). Devuelve "" si no hay ID.
+ *
+ * El ID sólo puede tener letras, números, - y _: así nada que venga de la
+ * planilla puede colarse en una URL armada con él.
+ */
+export function idDeDrive(valor) {
+  const texto = String(valor ?? "").trim();
+  if (!texto) return "";
+  const enlace = texto.match(/^https?:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/i);
+  if (enlace) return enlace[1];
+  return /^[\w-]{25,}$/.test(texto) ? texto : "";
+}
+
+// Direcciones de un PDF de Drive a partir de su ID.
+//   preview   → el visor de Drive, hecho para ir dentro de un <iframe>.
+//   view      → la misma vista en una pestaña aparte (respaldo en celulares).
+//   thumbnail → la primera página como imagen: sirve de tapa automática.
+// Las tres funcionan sólo si el archivo está compartido como "Cualquier
+// persona con el enlace: Lector".
+export const urlVisorDrive = (id) => `https://drive.google.com/file/d/${id}/preview`;
+export const urlArchivoDrive = (id) => `https://drive.google.com/file/d/${id}/view`;
+export const urlMiniaturaDrive = (id, ancho = 400) => `https://drive.google.com/thumbnail?id=${id}&sz=w${ancho}`;
 
 /**
  * Fechas a texto legible.

@@ -109,6 +109,35 @@ export const ACCESO_CATALOGO = { texto: "Catálogo", url: "catalogo.html" };
 export const HOJA_TALLERES_CSV =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRnsDryGZkMAMjsEVyPkUZ5gMEm-39vi9gitxJE92Bz9Y9adGDFWaD9glKl91tN8LM9qO5HouyIlQPp/pub?gid=0&single=true&output=csv";
 
+// --- Hoja de lecturas (Biblio-Interactiva) ----------------------------------
+// Planilla "Biblio-Interactiva en Pagina web" en Google Drive (Recursos Web
+// Biblioteca). Igual que la de talleres: el navegador la lee en vivo, así que
+// para sumar un cuento alcanza con agregar una fila y recargar la página.
+//
+// Se obtiene en la planilla con:
+//   Archivo > Compartir > Publicar en la web > (pestaña Lecturas) > CSV
+// Mientras esté vacía, el sitio muestra LECTURAS_RESPALDO.
+export const HOJA_LECTURAS_CSV = "";
+
+// Una muestra de la hoja (una o dos obras por categoría) que se muestra si la
+// hoja no está configurada o Google no responde. Sólo obras de dominio público
+// (autor fallecido hace más de 70 años, ver src/datos/lectura.js). Los PDF tienen que estar compartidos como
+// "Cualquier persona con el enlace: Lector" o el visor muestra
+// "Necesitás permiso". Mismas columnas que la hoja (ver DOCUMENTACION.md §7.1).
+export const LECTURAS_RESPALDO = [
+  { titulo: "El gigante egoísta", autor: "Oscar Wilde", categoria: "Cuentos", pdf_url: "https://drive.google.com/file/d/1agoL4REz-7XSixTNtBxovWDnDDBov0xD/view" },
+  { titulo: "El patito feo", autor: "Hans Christian Andersen", categoria: "Cuentos", pdf_url: "https://drive.google.com/file/d/1LcZchlozi3YHkobKokPFsakJNi4SEAkP/view" },
+  { titulo: "Cuentos de amor, de locura y de muerte", autor: "Horacio Quiroga", categoria: "Cuentos", pdf_url: "https://drive.google.com/file/d/19WB-uv9IZJxu2S3f6CJrmwR50z-pixiq/view" },
+  { titulo: "El libro de la selva", autor: "Rudyard Kipling", categoria: "Cuentos", pdf_url: "https://drive.google.com/file/d/1v8riFMFGFBkRVvUMkTHX394gvYhTC5j-/view" },
+  { titulo: "Alicia en el país de las maravillas", autor: "Lewis Carroll", categoria: "Novelas", pdf_url: "https://drive.google.com/file/d/1PmbVUNhOjeXyOfGIb4YZDpYS0ZFHqOYF/view" },
+  { titulo: "La isla del tesoro", autor: "Robert Louis Stevenson", categoria: "Novelas", pdf_url: "https://drive.google.com/file/d/1jzJgXwKLskZOGbv8ALDSPumPgh_3FLxh/view" },
+  { titulo: "Lazarillo de Tormes", autor: "Anónimo", categoria: "Novelas", pdf_url: "https://drive.google.com/file/d/1uassEU6Ho9PT1eoqZTMocQFMud_C9jj7/view" },
+  { titulo: "El gaucho Martín Fierro", autor: "José Hernández", categoria: "Poemas", pdf_url: "https://drive.google.com/file/d/1jUQdfl5s5EWr_8Z4YrR4VSBOPHYurPa2/view" },
+  { titulo: "Romeo y Julieta", autor: "William Shakespeare", categoria: "Obras de teatro", pdf_url: "https://drive.google.com/file/d/1jcJRMlr0BNLydJqG_-6ODo73gmnVc1dr/view" },
+  { titulo: "El banquete", autor: "Platón", categoria: "Ensayos", pdf_url: "https://drive.google.com/file/d/1kmcL3e-d0iQPKjrzqEPlmi4UTmB3YJZk/view" },
+  { titulo: "Las fuerzas extrañas", autor: "Leopoldo Lugones", categoria: "Autores Argentinos", pdf_url: "https://drive.google.com/file/d/1E1fxu6JMNs41grX6ijtm4lUy5HDgD2-b/view" },
+];
+
 // Talleres que ya estaban cargados en el sitio. Se muestran mientras la hoja
 // no esté configurada, o si falla la conexión con Google.
 // Los campos son las mismas columnas de la hoja (ver DOCUMENTACION.md).

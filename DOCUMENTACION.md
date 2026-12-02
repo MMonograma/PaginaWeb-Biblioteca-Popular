@@ -25,7 +25,7 @@ src/
   input.css              Colores, tipografías y componentes (Tailwind v4)
   datos/
     sitio.js             ← DATOS INSTITUCIONALES: horarios, contacto, menú,
-                           URL de la hoja de talleres
+                           URL de las hojas de talleres y de lecturas
     catalogo.js          Títulos destacados que se muestran en Catálogo e Inicio
     libros-info.json     Tapas y sinopsis encontradas (lo genera npm run libros)
     lectura.js           Enlaces de "Lectura virtual 24/7"
@@ -502,7 +502,7 @@ estilo: la etiqueta `.badge-proximamente` y el recuadro `.card-proximamente`
 | Catálogo → Algunos títulos | Poner `CATALOGO_DESTACADO_PUBLICADO = true` en `src/datos/catalogo.js` cuando la biblioteca confirme la selección. |
 | Extensión Cultural → Proyectos y Visitas de escuelas | Reemplazar los recuadros por las tarjetas con fotos. |
 | Flotilla Literaria, Sala de Pensamiento | Páginas enteras en preparación. |
-| Biblio-Interactiva, Rincón Pampeano, visor de lectura | Ver §4 y §7. |
+| Biblio-Interactiva (recorrido 360° y actividades), Rincón Pampeano | Ver §4 y §7.2. Las lecturas en línea ya están activas (§7.1). |
 | Talleres | Desde la planilla: `activo = PROXIMAMENTE` (ver §3.1). |
 
 ---
@@ -523,7 +523,101 @@ Los PNG originales (`hero-bg.png`, `fachada.png`, `fachada-2.png`) y
 
 ---
 
-## 7. Recorrido virtual 360° (Biblio-Interactiva)
+## 7. Biblio-Interactiva
+
+### 7.1 Lecturas en línea (cuentos y clásicos en PDF)
+
+La sección `#leer-en-linea` muestra una tarjeta por obra, agrupadas por
+categoría. Al tocar una tarjeta se abre un
+`<dialog>` (`#visor-lectura`) con el visor de Google Drive adentro: se lee el
+PDF sin salir del sitio, sin descargarlo y sin cuenta de Google. En celular
+hay además un botón "Abrir en pantalla completa" que abre el mismo PDF en Drive.
+
+La planilla es **"Biblio-Interactiva en Pagina web"**, pestaña **Lecturas**
+(en Drive → Recursos Web Biblioteca):
+<https://docs.google.com/spreadsheets/d/1DJUEU-I3z-xnkakzjZMbzvjKI9MmekZKLmVbHa2CRuo/edit>
+Tiene una columna `notas` que el sitio ignora: ahí queda anotado por qué cada
+obra está en `SI` o en `NO`.
+
+Funciona igual que los talleres (§3): el navegador lee **en vivo** el CSV
+publicado de una planilla, así que para sumar una obra alcanza con agregar una
+fila y recargar la página.
+
+```
+navegador ──fetch──▶ CSV publicado ──▶ csv.js ──▶ lecturas.js arma las tarjetas
+tocar una tarjeta ──▶ <dialog> con <iframe src="drive.google.com/file/d/ID/preview">
+```
+
+**Columnas** (fila 1; igual que en talleres, no importan mayúsculas, tildes ni
+guiones bajos):
+
+| Columna | Para qué sirve |
+|---|---|
+| `id` | Identificador propio. No se muestra. |
+| `activo` | `SI` para mostrarla. `NO` (o vacío) la oculta sin borrar la fila. |
+| `titulo` | **Imprescindible.** |
+| `autor` | Debajo del título y en el visor. |
+| `categoria` | La sección donde aparece: "Cuentos", "Novelas", "Poemas"… (ver más abajo). Vacía = "Otras lecturas". |
+| `descripcion` | Texto breve de la tarjeta (se corta a tres renglones). |
+| `portada_url` | Opcional. Enlace de Drive a una imagen (como en §3.3). **Vacía = la primera página del PDF hace de tapa.** Si tampoco carga, queda la tapa de diseño. |
+| `pdf_url` | **Imprescindible.** El enlace de "Compartir" del PDF en Drive, tal cual (`https://drive.google.com/file/d/…/view?usp=sharing`). También sirve el ID solo. |
+
+Una fila sin título o sin un enlace de Drive reconocible no se publica.
+
+**Categorías.** Cada valor distinto de `categoria` es una sección con su
+título y la cantidad de obras. Arriba hay una barra con un acceso a cada una,
+que queda fija debajo del encabezado mientras se baja y marca la categoría que
+se está viendo. Cada sección muestra las primeras 8 obras y un botón "Ver las
+N" para el resto. **El orden de las secciones es el de la hoja**: la primera
+fila de cada categoría define su lugar, así que para reordenarlas alcanza con
+mover filas. Hoy las categorías son las subcarpetas de Drive → Recursos Web
+Biblioteca → Clásicos Universales.
+
+**Portadas.** En orden:
+
+1. `portada_url`, si tiene algo (una imagen de Drive, como en §3.3).
+2. Si no, **la primera página del PDF**, que Drive entrega como imagen en
+   `drive.google.com/thumbnail?id=…`. Muchos PDFs de la carpeta son ediciones
+   de educ.ar, que ya traen una tapa diseñada en la primera página, y con eso
+   alcanza. Otros sólo tienen una portadilla de texto (por ejemplo, *Amistad
+   funesta*): para esos conviene subir una imagen a la carpeta "Imagenes Web
+   Biblioteca" y pegar su enlace en `portada_url`.
+3. Si nada de eso carga (PDF sin compartir, Google no responde), queda la tapa
+   de diseño con el título y el autor, la misma de las fichas del catálogo.
+
+La miniatura de Drive sólo funciona con el PDF compartido como "Cualquier
+persona con el enlace". Las imágenes se piden recién al acercarse a la
+pantalla (`loading="lazy"`), y las obras ocultas detrás de "Ver las N" no se
+piden hasta abrirlas.
+
+**Cada PDF tiene que estar compartido como "Cualquier persona con el enlace:
+Lector".** Si es privado, el visor muestra "Necesitás permiso" y la tapa
+automática no carga. Lo más cómodo es compartir así la carpeta entera de
+lecturas: todo lo que se suba ahí queda listo.
+
+**Publicar la hoja (una sola vez):** Archivo → Compartir → Publicar en la web →
+pestaña de lecturas → Valores separados por comas (.csv). Pegar la URL en
+`HOJA_LECTURAS_CSV` (`src/datos/sitio.js`), `npm run build`, commit y push.
+Mientras esté vacía, o si Google no responde, el sitio muestra
+`LECTURAS_RESPALDO` (también en `sitio.js`): una muestra de una o dos obras
+por categoría.
+
+**Derechos de autor.** Igual que en el Rincón Pampeano (§4, `lectura.js`), sólo
+se publican obras de dominio público (en Argentina, autor fallecido hace más de
+70 años) o con permiso del autor o la editorial. La columna `notas` de la hoja marca
+las obras que pueden estar protegidas, para revisarlas.
+
+**Detalles técnicos:**
+
+- De `pdf_url` sólo se usa el ID del archivo (letras, números, `-` y `_`), con
+  `idDeDrive()` de `fuente-datos.js`: el iframe no puede apuntar a otro lado.
+- La CSP de `vercel.json` permite `https://drive.google.com` en `frame-src`.
+- El PDF se carga recién al abrir el visor y se descarga al cerrarlo
+  (`about:blank`): un PDF pesado no sigue gastando memoria ni datos móviles.
+- Escape, el foco atrapado y el fondo inerte los da el `<dialog>` nativo; al
+  abrir, el foco va al título; al cerrar, vuelve a la tarjeta.
+
+### 7.2 Recorrido virtual 360°
 
 La sección `#recorrido-virtual` tiene el contenedor `#visor-360` con un cartel
 de "Próximamente". El visor es **Pannellum 2.5.7** (licencia MIT), copiado en
@@ -607,7 +701,9 @@ horizontales en 375 px.
   no puede ejecutarse. Las de noticias sólo pueden ser archivos de `/noticias/`,
   y sus enlaces sólo pueden ir a `https://www.instagram.com/`.
 - `connect-src` permite, además del propio sitio, sólo a Google (para leer la
-  planilla). `script-src` sigue siendo sólo `'self'`: por eso Pannellum está
+  planilla). `frame-src` suma `drive.google.com` sólo para el visor de
+  lecturas, y el iframe se arma con el ID del archivo, nunca con una URL
+  copiada de la hoja. `script-src` sigue siendo sólo `'self'`: por eso Pannellum está
   copiado en `public/vendor/` y no enlazado a un CDN.
 - No hay ninguna clave ni token en el código del navegador ni en el
   repositorio. El token de Instagram lo guarda Behold; acá sólo está la URL
@@ -641,7 +737,7 @@ qué proporción. Hoy la única imagen real es el logo. Hacen falta:
 ### Secciones en preparación
 
 `Flotilla Literaria` y `Sala de Pensamiento` siguen como estaban, con su texto de
-"en preparación". En `Biblio-Interactiva` falta la foto del recorrido 360° (§7)
+"en preparación". En `Biblio-Interactiva` falta la foto del recorrido 360° (§7.2)
 y en Catálogo, los textos del Rincón Pampeano (§4).
 
 ### Ideas para más adelante

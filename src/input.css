@@ -248,6 +248,35 @@
   }
 }
 
+/* --- Visor de lectura (Biblio-Interactiva) --------------------------------
+   Mismo lenguaje que la ficha del libro, pero casi a pantalla completa: un
+   PDF necesita alto. El tamaño va en el <dialog> y no "display: flex": un
+   display propio lo haría visible aunque esté cerrado. */
+@layer components {
+  .visor-lectura {
+    @apply m-auto w-[calc(100%-1rem)] max-w-5xl overflow-hidden rounded-2xl border border-biblio-pistachio p-0 shadow-2xl;
+    @apply bg-biblio-paper text-biblio-charcoal dark:border-biblio-moss dark:bg-biblio-card-dark dark:text-biblio-paper;
+    height: calc(100dvh - 1rem);
+    max-height: none;
+  }
+  @media (min-width: 640px) {
+    .visor-lectura {
+      height: calc(100dvh - 3rem);
+    }
+  }
+  .visor-lectura::backdrop {
+    background: rgb(30 35 32 / 0.75);
+    backdrop-filter: blur(3px);
+  }
+  .visor-lectura[open] {
+    animation: ficha-entra 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visor-lectura[open] { animation: none; }
+}
+
 @keyframes ficha-entra {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: none; }
