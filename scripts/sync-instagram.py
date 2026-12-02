@@ -191,7 +191,7 @@ def main() -> None:
 
     url_feed = (os.environ.get("BEHOLD_URL") or "").strip()
     if not url_feed:
-        fallar("Falta la variable de entorno BEHOLD_URL. Cargala en Settings > "
+        fallar("Falta la variable de entorno BEHOLD_URL. Cargala (como secret BEHOLD_NOTICIAS) en Settings > "
                "Secrets and variables > Actions del repositorio.")
     if not url_feed.startswith("https://"):
         fallar("BEHOLD_URL tiene que empezar con https://.")

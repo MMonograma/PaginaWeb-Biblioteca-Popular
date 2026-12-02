@@ -4,8 +4,9 @@
 # y, si hay publicaciones nuevas, hace un commit con las fotos y el JSON. Ese
 # push dispara el deploy de Vercel.
 #
-# Necesita el secret BEHOLD_URL (Settings > Secrets and variables > Actions)
-# con la URL del feed, por ejemplo https://feeds.behold.so/XXXXXXXX.
+# Necesita el secret BEHOLD_NOTICIAS (Settings > Secrets and variables >
+# Actions) con la URL del feed, por ejemplo https://feeds.behold.so/XXXXXXXX.
+# El script la recibe como la variable de entorno BEHOLD_URL.
 #
 # Para correrlo a mano: pestaña Actions > "Sincronizar Instagram" > Run workflow.
 
@@ -51,7 +52,7 @@ jobs:
 
       - name: Leer el feed de Instagram
         env:
-          BEHOLD_URL: ${{ secrets.BEHOLD_URL }}
+          BEHOLD_URL: ${{ secrets.BEHOLD_NOTICIAS }}
         run: python scripts/sync-instagram.py
 
       # Sólo se guardan las fotos y el JSON de noticias. Si no cambió nada,
