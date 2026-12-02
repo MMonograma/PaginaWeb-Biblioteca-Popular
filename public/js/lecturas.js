@@ -20,8 +20,10 @@ import { filasAObjetos, normalizarFila } from "./csv.js";
 import { idDeDrive, urlDeImagen, urlVisorDrive, urlArchivoDrive, urlMiniaturaDrive } from "./fuente-datos.js";
 
 const ESPERA_MAXIMA_MS = 8000;
-// Obras visibles por categoría antes de "Ver todas": dos filas en escritorio.
-const VISIBLES_POR_CATEGORIA = 8;
+// Cada categoría arranca con INICIALES obras visibles; cada "Ver más" suma
+// una TANDA (dos filas en escritorio) hasta mostrarlas todas.
+const INICIALES = 4;
+const TANDA = 8;
 const SIN_CATEGORIA = "Otras lecturas";
 const AFIRMATIVOS = new Set(["si", "sí", "s", "x", "yes", "true", "1"]);
 
@@ -156,32 +158,39 @@ function seccionCategoria(grupo, plantillas) {
   grilla.replaceChildren(...grupo.obras.map((o) => tarjetaObra(o, plantillas.obra)));
 
   const mas = nodo.querySelector("[data-categoria-mas]");
-  const sobrantes = [...grilla.children].slice(VISIBLES_POR_CATEGORIA);
-  if (!sobrantes.length) {
+  const items = [...grilla.children];
+  if (items.length <= INICIALES) {
     mas.remove();
     return nodo;
   }
 
-  // Las que exceden el límite quedan ocultas (hidden también las saca del
-  // lector de pantalla y del orden de tabulación) hasta tocar el botón.
-  for (const li of sobrantes) li.classList.add("hidden");
+  // Las que todavía no se muestran quedan ocultas: hidden también las saca
+  // del lector de pantalla y del orden de tabulación, y sus tapas no se
+  // descargan hasta que aparecen (loading="lazy" no baja lo que no se ve).
   const boton = mas.querySelector("button");
   boton.setAttribute("aria-controls", grilla.id);
-  const rotular = (abierto) => {
-    boton.textContent = abierto ? "Ver menos" : `Ver ${grupo.obras.length === 2 ? "las dos" : `las ${grupo.obras.length}`}`;
-    boton.setAttribute("aria-expanded", String(abierto));
+  let visibles = INICIALES;
+
+  const aplicar = () => {
+    items.forEach((li, i) => li.classList.toggle("hidden", i >= visibles));
+    const quedan = items.length - visibles;
+    boton.textContent = quedan > 0 ? `Ver más (${quedan === 1 ? "queda 1" : `quedan ${quedan}`})` : "Ver menos";
+    boton.setAttribute("aria-expanded", String(quedan <= 0));
   };
-  rotular(false);
+  aplicar();
+
   boton.addEventListener("click", () => {
-    const abrir = boton.getAttribute("aria-expanded") !== "true";
-    for (const li of sobrantes) li.classList.toggle("hidden", !abrir);
-    rotular(abrir);
-    if (abrir) {
-      // El foco pasa a la primera obra nueva, para seguir leyendo desde ahí.
-      sobrantes[0].querySelector("[data-leer]")?.focus();
-    } else {
+    if (visibles >= items.length) {
+      visibles = INICIALES;
+      aplicar();
       seccion.scrollIntoView({ block: "start" });
+      return;
     }
+    const primeraNueva = visibles;
+    visibles = Math.min(visibles + TANDA, items.length);
+    aplicar();
+    // El foco pasa a la primera obra nueva, para seguir leyendo desde ahí.
+    items[primeraNueva].querySelector("[data-leer]")?.focus({ preventScroll: true });
   });
   return nodo;
 }

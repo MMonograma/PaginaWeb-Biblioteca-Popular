@@ -117,7 +117,8 @@ export const HOJA_TALLERES_CSV =
 // Se obtiene en la planilla con:
 //   Archivo > Compartir > Publicar en la web > (pestaña Lecturas) > CSV
 // Mientras esté vacía, el sitio muestra LECTURAS_RESPALDO.
-export const HOJA_LECTURAS_CSV = "";
+export const HOJA_LECTURAS_CSV =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQA8RGnvrRYNlPrH0minX8Gr5xuW_ZYe8_J_KSJFjoHHLQAYkrhHKta4ArObT7ko_DF-MX8Uedej788/pub?gid=0&single=true&output=csv";
 
 // Una muestra de la hoja (una o dos obras por categoría) que se muestra si la
 // hoja no está configurada o Google no responde. Sólo obras de dominio público

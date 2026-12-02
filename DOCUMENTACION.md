@@ -567,8 +567,9 @@ Una fila sin título o sin un enlace de Drive reconocible no se publica.
 **Categorías.** Cada valor distinto de `categoria` es una sección con su
 título y la cantidad de obras. Arriba hay una barra con un acceso a cada una,
 que queda fija debajo del encabezado mientras se baja y marca la categoría que
-se está viendo. Cada sección muestra las primeras 8 obras y un botón "Ver las
-N" para el resto. **El orden de las secciones es el de la hoja**: la primera
+se está viendo. Cada sección muestra 4 obras y un botón "Ver más (quedan N)" que
+suma 8 por vez; con todas a la vista, el botón pasa a "Ver menos". Las dos
+cantidades son `INICIALES` y `TANDA`, al principio de `public/js/lecturas.js`. **El orden de las secciones es el de la hoja**: la primera
 fila de cada categoría define su lugar, así que para reordenarlas alcanza con
 mover filas. Hoy las categorías son las subcarpetas de Drive → Recursos Web
 Biblioteca → Clásicos Universales.
@@ -587,8 +588,8 @@ Biblioteca → Clásicos Universales.
 
 La miniatura de Drive sólo funciona con el PDF compartido como "Cualquier
 persona con el enlace". Las imágenes se piden recién al acercarse a la
-pantalla (`loading="lazy"`), y las obras ocultas detrás de "Ver las N" no se
-piden hasta abrirlas.
+pantalla (`loading="lazy"`), y las obras ocultas detrás de "Ver más" no se
+piden hasta que aparecen.
 
 **Cada PDF tiene que estar compartido como "Cualquier persona con el enlace:
 Lector".** Si es privado, el visor muestra "Necesitás permiso" y la tapa
@@ -601,6 +602,8 @@ pestaña de lecturas → Valores separados por comas (.csv). Pegar la URL en
 Mientras esté vacía, o si Google no responde, el sitio muestra
 `LECTURAS_RESPALDO` (también en `sitio.js`): una muestra de una o dos obras
 por categoría.
+
+**Ya está publicada** (desde el 2026-12-02) y la URL está cargada en `sitio.js`.
 
 **Derechos de autor.** Igual que en el Rincón Pampeano (§4, `lectura.js`), sólo
 se publican obras de dominio público (en Argentina, autor fallecido hace más de
