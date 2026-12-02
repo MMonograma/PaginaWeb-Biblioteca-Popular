@@ -1,0 +1,71 @@
+# Sincroniza las últimas publicaciones de Instagram con la página Noticias.
+#
+# Corre scripts/sync-instagram.py, que lee el feed JSON de Behold (behold.so),
+# y, si hay publicaciones nuevas, hace un commit con las fotos y el JSON. Ese
+# push dispara el deploy de Vercel.
+#
+# Necesita el secret BEHOLD_URL (Settings > Secrets and variables > Actions)
+# con la URL del feed, por ejemplo https://feeds.behold.so/XXXXXXXX.
+#
+# Para correrlo a mano: pestaña Actions > "Sincronizar Instagram" > Run workflow.
+
+name: Sincronizar Instagram
+
+on:
+  schedule:
+    # Cada 3 horas, de 9 a 21 en Argentina: 5 veces por día.
+    # Los horarios de cron en GitHub son siempre UTC, y Argentina es UTC-3
+    # todo el año: 9, 12, 15, 18 y 21 hs de acá = 12, 15, 18, 21 y 0 UTC.
+    - cron: "0 0,12,15,18,21 * * *"
+  workflow_dispatch:
+
+# El GITHUB_TOKEN sólo necesita poder escribir el repositorio (para el commit).
+permissions:
+  contents: write
+
+# Si una corrida manual coincide con la programada, la segunda espera a que
+# termine la primera en vez de pisarse los commits.
+concurrency:
+  group: instagram-sync
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Traer el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      # Sólo requests, con la versión fija de scripts/requirements.txt.
+      - name: Instalar dependencias
+        run: pip install -r scripts/requirements.txt
+
+      - name: Leer el feed de Instagram
+        env:
+          BEHOLD_URL: ${{ secrets.BEHOLD_URL }}
+        run: python scripts/sync-instagram.py
+
+      # Sólo se guardan las fotos y el JSON de noticias. Si no cambió nada,
+      # el paso termina bien sin hacer un commit vacío.
+      - name: Guardar cambios
+        run: |
+          git add --all -- public/noticias public/data/noticias.json
+          if git diff --cached --quiet; then
+            echo "No hay publicaciones nuevas: no se hace commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Noticias: sincronizar publicaciones de Instagram"
+          # Por si alguien subió algo mientras corría la Action.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

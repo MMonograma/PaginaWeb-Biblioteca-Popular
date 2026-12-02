@@ -390,7 +390,7 @@ copiadas al sitio automáticamente.
 
 ```
 GitHub Action (cada 3 horas, de 9 a 21 hs de Argentina)
-  └─ scripts/sync-instagram.py  (abre el perfil en un Chromium sin ventana)
+  └─ scripts/sync-instagram.py  (lee el feed JSON de Behold)
        ├─ public/noticias/{shortcode}.jpg   la foto de cada publicación
        └─ public/data/noticias.json         texto resumido, fecha y enlace
   └─ si hubo cambios: commit + push  ──▶  Vercel publica solo
@@ -406,29 +406,42 @@ GitHub Action (cada 3 horas, de 9 a 21 hs de Argentina)
 - Para correrlo a mano: pestaña **Actions → Sincronizar Instagram → Run
   workflow**.
 
-### 5.1 Por qué un navegador sin ventana (y no una API)
+### 5.1 Cómo se lee Instagram: el feed de Behold
 
-- La API simple de Instagram (Basic Display) la apagó Meta en diciembre de 2024.
-  La que queda (Graph API) exige cuenta Business, una app registrada en Meta y
-  un token que vence cada 60 días.
-- Las consultas directas a la API interna (lo que hace instaloader) ahora
-  responden `401 require_login` sin sesión. Probado el 2026-09-30.
-- **Pero el perfil público se sigue viendo en un navegador sin iniciar sesión.**
-  Instagram manda las últimas 12 publicaciones dentro de la propia página
-  (en un bloque JSON). El script abre el perfil con Playwright, un Chromium sin
-  ventana, y lee ese bloque. No hay contraseña, sesión ni token que mantener.
-- La página no trae la fecha de cada publicación, pero el ID numérico (`pk`)
-  la tiene adentro: `(pk >> 23) + 1314220021721` da los milisegundos del
-  momento en que se publicó.
+Hasta noviembre de 2026 el script abría el perfil público con Playwright (un
+Chromium sin ventana). Dejó de funcionar porque Instagram bloquea a los
+servidores de GitHub (IP de datacenter) cuando entran sin sesión. Ahora lee un
+**feed JSON de [Behold](https://behold.so)**: un servicio que se conecta a la
+cuenta de Instagram con la API oficial y publica las últimas publicaciones en
+una URL fija (`https://feeds.behold.so/...`). Behold guarda y renueva el token
+de Instagram: en el repositorio no hay ningún token que vencer.
 
-**Qué puede fallar:** si Instagram cambia cómo arma esa página, o empieza a
-pedir inicio de sesión a los servidores de GitHub. En los dos casos el script
-no toca nada, el sitio sigue mostrando lo último bueno y la Action deja un
-aviso amarillo ("Instagram no mandó publicaciones…"). Si ese aviso se repite
-varios días seguidos, hay que revisar el script.
+- La URL del feed se guarda en el secret `BEHOLD_URL` del repositorio
+  (Settings → Secrets and variables → Actions). Se arma en el panel de Behold:
+  *Add Feed → JSON*.
+- En el panel del feed conviene poner **12 publicaciones** (el plan gratuito
+  de Behold llega hasta 6; el script toma las que vengan, hasta 12) y dejar
+  vacía la lista de dominios permitidos, o la Action podría quedar bloqueada.
+- Usa `id`, `permalink`, `timestamp`, `mediaType`, `mediaUrl`,
+  `thumbnailUrl`, `caption`, `altText` y `children` de cada publicación. De
+  los videos se guarda la miniatura (`thumbnailUrl`); de los carruseles, la
+  primera imagen. Se usan las imágenes originales de Instagram (JPEG) y no las
+  de `sizes`, que son WebP: la página sólo acepta `.jpg`. El script verifica
+  que lo bajado sea de verdad un JPEG.
+- El `id` del JSON y el nombre de la foto siguen siendo el **shortcode** del
+  enlace (`instagram.com/p/{shortcode}/`), como antes. Si el enlace viniera
+  raro se usa el ID numérico; si ninguno sirve como nombre de archivo, la
+  publicación se saltea con un aviso amarillo.
+- El `alt` es el texto alternativo de Instagram (`altText`). Los reels no lo
+  tienen: para esos se arma uno con el tipo y la fecha ("Video publicado por
+  la Biblioteca Edgar Morisoli el 28 de septiembre de 2026.").
 
-> Instagram no permite oficialmente la lectura automatizada. Con dos visitas
-> por día al perfil público de la propia biblioteca el riesgo es mínimo.
+**Qué puede fallar:** si falta `BEHOLD_URL`, el feed no responde, devuelve un
+error o viene vacío, el script **no toca nada** (el sitio sigue mostrando lo
+último bueno) y la Action termina **en rojo**, así GitHub manda el aviso por
+mail. Lo más común es que Behold haya perdido la conexión con la cuenta de
+Instagram (por ejemplo, si se cambió la contraseña): hay que volver a
+conectarla desde el panel de Behold. La URL del feed no cambia.
 
 ### 5.2 Formato de `noticias.json`
 
@@ -441,7 +454,7 @@ varios días seguidos, hay que revisar el script.
       "id": "shortcode",
       "url": "https://www.instagram.com/p/shortcode/",
       "imagen": "/noticias/shortcode.jpg",
-      "alt": "texto alternativo que genera Instagram",
+      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 28 de septiembre de 2026.",
       "caption": "primeros 220 caracteres del texto…",
       "fecha": "2026-09-28"
     }
@@ -596,8 +609,9 @@ horizontales en 375 px.
 - `connect-src` permite, además del propio sitio, sólo a Google (para leer la
   planilla). `script-src` sigue siendo sólo `'self'`: por eso Pannellum está
   copiado en `public/vendor/` y no enlazado a un CDN.
-- No hay ninguna clave ni token: ni en el código del navegador ni en GitHub.
-  La sincronización de Instagram lee el perfil público sin iniciar sesión.
+- No hay ninguna clave ni token en el código del navegador ni en el
+  repositorio. El token de Instagram lo guarda Behold; acá sólo está la URL
+  del feed, como secret de GitHub (`BEHOLD_URL`), y el script no la imprime.
 
 ---
 
