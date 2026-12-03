@@ -35,6 +35,13 @@ export function registrarLibros(lista) {
 
 const PLACEHOLDER_GOOGLE = [128, 170];
 
+// Las tapas de Google Books pasan por /api/tapa (mismo dominio): así el
+// visitante no recibe cookies de terceros de Google (Lighthouse las marca).
+// La URL resultante sigue conteniendo "books.google", así que el control del
+// cartel de 128×170 de esImagenVacia sigue funcionando.
+const proxyTapa = (u) =>
+  u && /^https:\/\/books\.google(usercontent)?\.com\//.test(u) ? `/api/tapa?u=${encodeURIComponent(u)}` : u;
+
 export function urlsTapaPorISBN(isbn) {
   if (!isbn) return [];
   return [
@@ -52,7 +59,7 @@ const esImagenVacia = (img) =>
 // imagen loading="lazy" con display:none nunca se llega a descargar.
 // alAgotar se llama si ninguna sirvió.
 export function cargarTapa(img, urls, { alAgotar } = {}) {
-  const pendientes = [...new Set(urls.filter(Boolean))];
+  const pendientes = [...new Set(urls.filter(Boolean).map(proxyTapa))];
   img.classList.add("invisible");
   const siguiente = () => {
     const url = pendientes.shift();

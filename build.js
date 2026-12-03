@@ -230,6 +230,11 @@ const tapaDeDiseno = (titulo, autor, { tituloAttr = "", autorAttr = "" } = {}) =
 // gastar cuota. Cuando no la tienen, Google devuelve un cartel de 128×170 y
 // Open Library un error (por ?default=false); interfaz.js descarta los dos y
 // pasa a la siguiente.
+// Las tapas de Google Books pasan por /api/tapa (mismo dominio): así el
+// visitante no recibe cookies de terceros de Google (Lighthouse las marca).
+const proxyTapa = (u) =>
+  u && /^https:\/\/books\.google(usercontent)?\.com\//.test(u) ? `/api/tapa?u=${encodeURIComponent(u)}` : u;
+
 const tapasPorISBN = (isbn) =>
   isbn
     ? [
@@ -243,7 +248,7 @@ function tarjetaLibro(libro) {
   // La primera URL va en src y el resto queda de respaldo. Sin ninguna, la
   // imagen va sin src: libros.js la busca por título y autor cuando está por
   // verse. Con portada: false no hay imagen y se ve siempre la de diseño.
-  const tapas = [...new Set([d.portada, ...tapasPorISBN(d.isbn)].filter(Boolean))];
+  const tapas = [...new Set([d.portada, ...tapasPorISBN(d.isbn)].filter(Boolean).map(proxyTapa))];
   const [principal, ...respaldos] = tapas;
   const claseImg = "absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105";
   const portadaImg =
@@ -490,8 +495,20 @@ for (const archivo of paginas) {
   generadas++;
 }
 
+// Sitemap para Google, con todas las páginas generadas (se actualiza solo).
+const SITIO = "https://www.bibliotecapopularedgarmorisoli.com.ar";
+const urlsSitemap = paginas
+  .map((f) => `  <url><loc>${SITIO}/${f === "index.html" ? "" : f}</loc></url>`)
+  .join("\n");
+writeFileSync(
+  "public/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsSitemap}\n</urlset>\n`,
+  "utf8"
+);
+
 // Los mismos datos institucionales, para que el navegador calcule el estado de hoy.
 copyFileSync("src/datos/sitio.js", "public/js/datos.js");
 
 console.log(`OK: ${generadas} paginas generadas en public/`);
 console.log("OK: public/js/datos.js actualizado desde src/datos/sitio.js");
+console.log("OK: public/sitemap.xml generado");
