@@ -577,7 +577,7 @@ suma 8 por vez; con todas a la vista, el botón pasa a "Ver menos". Las dos
 cantidades son `INICIALES` y `TANDA`, al principio de `public/js/lecturas.js`. **El orden de las secciones es el de la hoja**: la primera
 fila de cada categoría define su lugar, así que para reordenarlas alcanza con
 mover filas. Hoy las categorías son las subcarpetas de Drive → Recursos Web
-Biblioteca → Clásicos Universales.
+Biblioteca → Libros Digitales.
 
 **Portadas.** En orden:
 
