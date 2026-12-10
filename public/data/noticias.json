@@ -1,7 +1,15 @@
 {
-  "actualizado": "2026-12-02T11:36-03:00",
+  "actualizado": "2026-12-04T17:03-03:00",
   "perfil": "https://www.instagram.com/bibliotecaedgarmorisoli/",
   "noticias": [
+    {
+      "id": "DggFGv3EqgW",
+      "url": "https://www.instagram.com/p/DggFGv3EqgW/",
+      "imagen": "/noticias/DggFGv3EqgW.jpg",
+      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 3 de diciembre de 2026.",
+      "caption": "Cinco lecturas LGBTQ+ que están esperando en la biblio para acompañar distintos momentos, búsquedas y emociones ✨🏳️‍🌈🏳️‍⚧️📚 Desde historias sobre identidad y autodescubrimiento hasta romances juveniles, fantasía urbana…",
+      "fecha": "2026-12-03"
+    },
     {
       "id": "Df-vHAKhKBt",
       "url": "https://www.instagram.com/p/Df-vHAKhKBt/",
@@ -41,14 +49,6 @@
       "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 20 de octubre de 2026.",
       "caption": "🎬🤍 El cine también es una forma de encontrarnos, recuperar memorias y poner en común nuestras experiencias y luchas. Este viernes 23 de octubre, la Biblioteca Popular Edgar Morisoli abre sus puertas para una nueva…",
       "fecha": "2026-10-20"
-    },
-    {
-      "id": "Dd2D4MBGUO_",
-      "url": "https://www.instagram.com/p/Dd2D4MBGUO_/",
-      "imagen": "/noticias/Dd2D4MBGUO_.jpg",
-      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 28 de septiembre de 2026.",
-      "caption": "Ayer la biblio fue escenario no solo de una obra impresionante \"Alina, expiación \" sino también de escucha, de respeto, de abrazo fraterno, de memoria, verdad y justicia y de Nunca Más. Gracias @amparof23 Gracias…",
-      "fecha": "2026-09-28"
     }
   ]
 }
