@@ -4,11 +4,11 @@
   "outputDirectory": "public",
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!recorrido-h5p/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://drive.google.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com"
+          "value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src 'self' https://www.google.com https://drive.google.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com"
         },
         {
           "key": "Strict-Transport-Security",
@@ -21,6 +21,39 @@
         {
           "key": "X-Frame-Options",
           "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/recorrido-h5p/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self' data: blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
         },
         {
           "key": "Referrer-Policy",
@@ -62,6 +95,28 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/flotilla-literaria.html",
+      "destination": "/biblio-interactiva.html#flotilla-literaria",
+      "permanent": false
+    },
+    {
+      "source": "/flotilla-literaria",
+      "destination": "/biblio-interactiva.html#flotilla-literaria",
+      "permanent": false
+    },
+    {
+      "source": "/sala-pensamiento.html",
+      "destination": "/extension-cultural.html",
+      "permanent": false
+    },
+    {
+      "source": "/sala-pensamiento",
+      "destination": "/extension-cultural.html",
+      "permanent": false
     }
   ]
 }

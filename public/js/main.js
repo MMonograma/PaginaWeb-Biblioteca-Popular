@@ -33,14 +33,10 @@ if (document.getElementById("ficha-libro")) {
   import("./libros.js").then((m) => m.iniciarFichasLibros());
 }
 
-// Recorrido 360 (solo en biblio-interactiva)
-if (document.getElementById("visor-360")) {
-  import("./recorrido.js").then((m) => m.iniciarRecorrido());
-}
-
-// Lecturas en línea con visor de PDF (solo en biblio-interactiva)
-if (document.getElementById("lecturas-grid")) {
-  import("./lecturas.js").then((m) => m.cargarLecturas());
+// Secciones plegables (Biblio-Interactiva): las lecturas y el recorrido se
+// cargan recién al abrir cada una.
+if (document.querySelector("[data-seccion]")) {
+  import("./secciones.js").then((m) => m.iniciarSecciones());
 }
 
 // Talleres (Inicio y Talleres)

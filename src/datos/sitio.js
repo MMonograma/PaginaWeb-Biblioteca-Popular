@@ -74,22 +74,15 @@ export const HORARIOS = {
 export const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
 // Navegación principal. Un solo lugar para el orden y los nombres del menú.
-// Biblio-Interactiva va suelta y no dentro de Proyectos: es la puerta de
-// entrada para chicos y jóvenes, y un submenú la escondía un clic más abajo.
+// Para volver a tener un submenú, un ítem puede llevar "hijos: [...]" en vez
+// de "url" (build.js ya lo arma).
 export const MENU = [
   { texto: "Inicio", url: "index.html" },
   { texto: "Quiénes Somos", url: "quienes-somos.html" },
   { texto: "Noticias", url: "noticias.html" },
   { texto: "Talleres", url: "talleres.html" },
   { texto: "Biblio-Interactiva", url: "biblio-interactiva.html" },
-  {
-    texto: "Proyectos",
-    hijos: [
-      { texto: "Extensión Cultural", url: "extension-cultural.html" },
-      { texto: "Flotilla Literaria", url: "flotilla-literaria.html" },
-      { texto: "Sala de Pensamiento", url: "sala-pensamiento.html" },
-    ],
-  },
+  { texto: "Extensión Cultural", url: "extension-cultural.html" },
 ];
 
 // El catálogo sale del menú de texto y pasa a ser un botón al extremo derecho

@@ -498,6 +498,8 @@ for (const archivo of paginas) {
 // Sitemap para Google, con todas las páginas generadas (se actualiza solo).
 const SITIO = "https://www.bibliotecapopularedgarmorisoli.com.ar";
 const urlsSitemap = paginas
+  // Redirigen a otra página (ver vercel.json).
+  .filter((f) => !["flotilla-literaria.html", "sala-pensamiento.html"].includes(f))
   .map((f) => `  <url><loc>${SITIO}/${f === "index.html" ? "" : f}</loc></url>`)
   .join("\n");
 writeFileSync(

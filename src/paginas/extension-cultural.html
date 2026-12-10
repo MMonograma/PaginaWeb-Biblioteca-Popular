@@ -1,42 +1,29 @@
 <!--
   titulo: Extensión Cultural | Biblioteca Popular Edgar Morisoli
-  descripcion: Nuestros proyectos y las visitas de escuelas de La Pampa a la biblioteca.
+  descripcion: Proyectos, actividades y memorias de la Biblioteca Popular Edgar Morisoli.
 -->
     <section class="border-b border-biblio-pistachio dark:border-biblio-moss banda-titulo">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:py-12">
         <h1 class="font-display text-4xl font-bold sm:text-5xl">Extensión Cultural</h1>
-        <p class="mt-4 max-w-2xl text-biblio-pistachio">Nuestros proyectos y las visitas de distintas escuelas de La Pampa a la biblioteca.</p>
+        <p class="mt-4 max-w-2xl text-biblio-pistachio">Proyectos, actividades y memorias de lo que pasa en la biblioteca.</p>
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-      <p class="section-kicker">Lo que hacemos</p>
-      <h2 class="section-title mt-2">Proyectos</h2>
+    <!-- PUBLICACIONES (blog)
+         Va a salir de una hoja de Google Sheets: una fila por publicación, con
+         una columna que diga si es "Extensión Cultural" (proyectos y
+         actividades planificadas) o "Memoria" (lo que ya pasó), y un filtro
+         arriba para elegir. Mientras tanto, queda el recuadro de "Próximamente". -->
+    <section id="publicaciones" class="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+      <p class="section-kicker">Proyectos y actividades</p>
+      <h2 class="section-title mt-2">Publicaciones</h2>
       <div class="card-proximamente mt-10 flex flex-col gap-4 sm:flex-row sm:items-center" role="status">
         <svg class="h-10 w-10 shrink-0 text-biblio-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"></path>
-          </svg>
+          <path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"></path>
+        </svg>
         <div>
           <p class="badge-proximamente">Próximamente</p>
-          <p class="mt-3 max-w-2xl text-biblio-charcoal dark:text-biblio-pistachio">Estamos preparando la presentación de nuestros proyectos culturales, con fotos y todo lo que hacemos en cada uno.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="banda-clara py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4">
-        <p class="section-kicker">Nos visitan</p>
-        <h2 class="section-title mt-2">Visitas de escuelas</h2>
-        <p class="mt-4 max-w-2xl muted">Escuelas de toda La Pampa que pasaron por la biblioteca.</p>
-        <div class="card-proximamente mt-10 flex flex-col gap-4 sm:flex-row sm:items-center" role="status">
-          <svg class="h-10 w-10 shrink-0 text-biblio-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"></path>
-          </svg>
-          <div>
-            <p class="badge-proximamente">Próximamente</p>
-            <p class="mt-3 max-w-2xl text-biblio-charcoal dark:text-biblio-pistachio">Muy pronto vas a ver acá las fotos de las escuelas que nos visitaron. Si querés coordinar una visita con tu escuela, escribinos.</p>
-          <a href="mailto:{{EMAIL}}" class="btn btn-secondary mt-5">Coordinar una visita</a>
-          </div>
+          <p class="mt-3 max-w-2xl text-biblio-charcoal dark:text-biblio-pistachio">Muy pronto vas a encontrar acá nuestros proyectos y actividades, y las memorias de lo que ya pasó en la biblioteca.</p>
         </div>
       </div>
     </section>

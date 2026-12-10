@@ -1,26 +1,32 @@
 <!--
   titulo: Biblio-Interactiva | Biblioteca Popular Edgar Morisoli
-  descripcion: Un espacio para explorar la biblioteca de forma interactiva: cuentos y clásicos para leer en línea, recorrido virtual 360°, juegos y actividades.
+  descripcion: Un espacio para explorar la biblioteca de forma interactiva: cuentos y clásicos para leer en línea, recorrido virtual y Flotilla Literaria.
 -->
     <section class="border-b border-biblio-pistachio dark:border-biblio-moss banda-titulo">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:py-12">
         <h1 class="font-display text-4xl font-bold sm:text-5xl">Biblio-Interactiva</h1>
-        <p class="mt-4 max-w-2xl text-biblio-pistachio">Un espacio para explorar la biblioteca de forma interactiva.</p>
+        <p class="mt-4 max-w-2xl text-biblio-pistachio">Un espacio para explorar la biblioteca de forma interactiva. Tocá una sección para abrirla.</p>
       </div>
     </section>
 
-    <!-- LECTURAS EN LÍNEA
-         Las tarjetas salen de la planilla de lecturas (HOJA_LECTURAS_CSV en
-         src/datos/sitio.js) y las arma public/js/lecturas.js. Cada una abre
-         el PDF de Drive en el visor de abajo (#visor-lectura). -->
-    <section id="leer-en-linea" aria-labelledby="lecturas-titulo" class="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-      <p class="section-kicker">Para leer</p>
-      <h2 id="lecturas-titulo" class="section-title">Cuentos y clásicos en línea</h2>
-      <p class="section-lead">
-        Cuentos, novelas, poesía, teatro y ensayos para leer desde acá, sin descargar nada ni crear una cuenta.
-        Tocá un libro y se abre el visor de lectura.
-      </p>
-
+    <!-- Tres secciones plegadas (<details> nativo: funciona con teclado y
+         lectores de pantalla). El contenido pesado se pide recién al abrir
+         cada una; lo maneja public/js/secciones.js. -->
+    <div class="mx-auto max-w-7xl space-y-4 px-4 py-10 sm:py-14">
+      <!-- LECTURA ONLINE
+           Las tarjetas salen de la planilla de lecturas (HOJA_LECTURAS_CSV en
+           src/datos/sitio.js) y las arma public/js/lecturas.js. Cada una abre
+           el PDF de Drive en el visor (#visor-lectura). -->
+      <details id="leer-en-linea" data-seccion class="group/seccion rounded-2xl border border-biblio-pistachio bg-white/40 dark:border-biblio-moss dark:bg-biblio-card-dark/40">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl p-5 hover:bg-biblio-pistachio/30 sm:p-7 dark:hover:bg-biblio-moss/30 [&::-webkit-details-marker]:hidden">
+          <span class="block">
+            <span class="section-kicker block">Para leer</span>
+            <h2 class="section-title">Lectura online</h2>
+            <span class="muted mt-2 block max-w-2xl text-sm sm:text-base">Cuentos, novelas, poesía, teatro y ensayos para leer desde acá, sin descargar nada ni crear una cuenta.</span>
+          </span>
+          <svg class="mt-1 h-6 w-6 shrink-0 text-biblio-moss transition-transform group-open/seccion:rotate-180 dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <div class="px-4 pb-8 sm:px-7">
       <!-- Accesos a cada categoría. lecturas.js arma un enlace por categoría de
            la planilla, en el orden en que aparecen. Queda fijo debajo del
            encabezado mientras se recorre la sección (top-[4.5rem] = alto del
@@ -176,46 +182,57 @@
           </div>
         </div>
       </dialog>
-    </section>
-
-    <section id="recorrido-virtual" aria-labelledby="recorrido-titulo" class="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-      <p class="section-kicker">Para explorar</p>
-      <h2 id="recorrido-titulo" class="section-title">Recorrido virtual 360°</h2>
-      <p class="section-lead">
-        Mirá la biblioteca por dentro desde tu casa: girá la vista con el dedo o con el mouse para recorrer
-        la sala de lectura y los rincones de libros.
-      </p>
-
-      <!-- Contenedor del visor. Para activarlo, agregarle este atributo con la
-           ruta de la foto equirectangular (2:1) y correr npm run build:
-
-             data-panorama="assets/img/recorrido-360.jpg"
-
-           js/recorrido.js carga Pannellum y reemplaza el cartel por el visor.
-           Ver los pasos completos al principio de public/js/recorrido.js. -->
-      <div id="visor-360" role="region" aria-label="Recorrido virtual 360° de la biblioteca"
-           class="mt-10 h-[450px] w-full overflow-hidden rounded-2xl border border-biblio-pistachio/50 bg-gradient-to-b from-biblio-pistachio/40 to-biblio-paper dark:border-biblio-moss dark:from-biblio-card-dark dark:to-biblio-charcoal">
-        <div class="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
-          <svg class="h-14 w-14 text-biblio-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
-            <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"></path>
-            <path d="m17 15 2 1.5-2 1.5"></path>
-          </svg>
-          <p class="badge-proximamente">Próximamente</p>
-          <p class="max-w-md font-display text-xl font-semibold text-biblio-moss dark:text-biblio-paper">
-            Recorrido virtual 360° por nuestra sala de lectura y rincones de libros
-          </p>
         </div>
-      </div>
-    </section>
+      </details>
 
-    <section class="banda-clara py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4">
-        <p class="section-kicker">Para participar</p>
-        <h2 class="section-title">Actividades interactivas</h2>
-        <div class="card-proximamente mt-8">
-          <p class="badge-proximamente">Próximamente</p>
-          <p class="mt-3 max-w-3xl muted">Vamos a sumar juegos, cuestionarios y otras actividades para participar desde esta página, pensadas para chicos y grandes de todas las edades.</p>
+      <details id="recorrido-virtual" data-seccion class="group/seccion rounded-2xl border border-biblio-pistachio bg-white/40 dark:border-biblio-moss dark:bg-biblio-card-dark/40">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl p-5 hover:bg-biblio-pistachio/30 sm:p-7 dark:hover:bg-biblio-moss/30 [&::-webkit-details-marker]:hidden">
+          <span class="block">
+            <span class="section-kicker block">Para explorar</span>
+            <h2 class="section-title">Recorrido virtual</h2>
+            <span class="muted mt-2 block max-w-2xl text-sm sm:text-base">Conocé la biblioteca por dentro desde tu casa.</span>
+          </span>
+          <svg class="mt-1 h-6 w-6 shrink-0 text-biblio-moss transition-transform group-open/seccion:rotate-180 dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <div class="px-4 pb-8 sm:px-7">
+          <!-- Contenedor del recorrido H5P. Para activarlo:
+                 1. Exportar el recorrido desde Lumi como HTML y guardarlo como
+                    public/recorrido-h5p/index.html (con sus archivos al lado).
+                 2. Agregar a este <div>:  data-h5p="recorrido-h5p/index.html"
+                 3. npm run build
+               js/recorrido.js reemplaza el cartel por el recorrido recién cuando
+               alguien abre la sección. -->
+          <div id="visor-recorrido" role="region" aria-label="Recorrido virtual de la biblioteca"
+               class="h-[70vh] min-h-[420px] w-full overflow-hidden rounded-2xl border border-biblio-pistachio/50 bg-gradient-to-b from-biblio-pistachio/40 to-biblio-paper dark:border-biblio-moss dark:from-biblio-card-dark dark:to-biblio-charcoal">
+            <div class="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+              <svg class="h-14 w-14 text-biblio-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+                <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"></path>
+                <path d="m17 15 2 1.5-2 1.5"></path>
+              </svg>
+              <p class="badge-proximamente">Próximamente</p>
+              <p class="max-w-md font-display text-xl font-semibold text-biblio-moss dark:text-biblio-paper">
+                Recorrido virtual por nuestra sala de lectura y rincones de libros
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </details>
+
+      <details id="flotilla-literaria" data-seccion class="group/seccion rounded-2xl border border-biblio-pistachio bg-white/40 dark:border-biblio-moss dark:bg-biblio-card-dark/40">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl p-5 hover:bg-biblio-pistachio/30 sm:p-7 dark:hover:bg-biblio-moss/30 [&::-webkit-details-marker]:hidden">
+          <span class="block">
+            <span class="section-kicker block">Para navegar entre historias</span>
+            <h2 class="section-title">Flotilla Literaria</h2>
+            <span class="muted mt-2 block max-w-2xl text-sm sm:text-base">Muy pronto, toda la información sobre este proyecto.</span>
+          </span>
+          <svg class="mt-1 h-6 w-6 shrink-0 text-biblio-moss transition-transform group-open/seccion:rotate-180 dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <div class="px-4 pb-8 sm:px-7">
+          <div class="card-proximamente" role="status">
+            <p class="badge-proximamente">Próximamente</p>
+            <p class="mt-3 max-w-2xl text-biblio-charcoal dark:text-biblio-pistachio">Muy pronto vas a encontrar acá toda la información sobre la Flotilla Literaria.</p>
+          </div>
+        </div>
+      </details>
+    </div>

@@ -500,9 +500,8 @@ estilo: la etiqueta `.badge-proximamente` y el recuadro `.card-proximamente`
 |---|---|
 | Inicio → Novedades literarias | Reemplazar el recuadro por la lista con tapas reales (hay un ejemplo comentado en `src/paginas/index.html`). |
 | Catálogo → Algunos títulos | Poner `CATALOGO_DESTACADO_PUBLICADO = true` en `src/datos/catalogo.js` cuando la biblioteca confirme la selección. |
-| Extensión Cultural → Proyectos y Visitas de escuelas | Reemplazar los recuadros por las tarjetas con fotos. |
-| Flotilla Literaria, Sala de Pensamiento | Páginas enteras en preparación. |
-| Biblio-Interactiva (recorrido 360° y actividades), Rincón Pampeano | Ver §4 y §7.2. Las lecturas en línea ya están activas (§7.1). |
+| Extensión Cultural → Publicaciones | Va a ser un blog desde una hoja de Google Sheets, con una columna de tipo ("Extensión Cultural" o "Memoria") y un filtro por tipo. |
+| Biblio-Interactiva (recorrido virtual y Flotilla Literaria), Rincón Pampeano | Ver §4 y §7.2. Las lecturas en línea ya están activas (§7.1). |
 | Talleres | Desde la planilla: `activo = PROXIMAMENTE` (ver §3.1). |
 
 ---
@@ -620,30 +619,27 @@ las obras que pueden estar protegidas, para revisarlas.
 - Escape, el foco atrapado y el fondo inerte los da el `<dialog>` nativo; al
   abrir, el foco va al título; al cerrar, vuelve a la tarjeta.
 
-### 7.2 Recorrido virtual 360°
+### 7.2 Recorrido virtual (H5P)
 
-La sección `#recorrido-virtual` tiene el contenedor `#visor-360` con un cartel
-de "Próximamente". El visor es **Pannellum 2.5.7** (licencia MIT), copiado en
-`public/vendor/pannellum-2.5.7/`.
+La sección `#recorrido-virtual` tiene el contenedor `#visor-recorrido` con un
+cartel de "Próximamente". Para activarlo:
 
-Se copió en lugar de enlazarlo a un CDN porque la CSP sólo permite scripts del
-propio sitio: habilitar un CDN en `script-src` habilitaría **cualquier**
-paquete publicado en ese CDN, no sólo este.
+1. Armar el recorrido en Lumi ("Virtual Tour (360)") y exportarlo como HTML en
+   `public/recorrido-h5p/index.html`.
+2. En `src/paginas/biblio-interactiva.html`, agregar al `<div id="visor-recorrido">`
+   el atributo `data-h5p="recorrido-h5p/index.html"`.
+3. `npm run build`, commit y push.
 
-**Para activarlo**, con la foto equirectangular (proporción 2:1):
+`vercel.json` le da a esa carpeta permisos propios (scripts en línea, que H5P
+necesita, y poder mostrarse en un `<iframe>` del mismo sitio). El resto del
+sitio mantiene la política estricta. `public/vendor/pannellum-2.5.7/` quedó sin uso.
 
-1. Guardarla en `public/assets/img/recorrido-360.jpg` (idealmente < 4 MB).
-2. En `src/paginas/biblio-interactiva.html`, agregar al `<div id="visor-360">`
-   el atributo `data-panorama="assets/img/recorrido-360.jpg"`.
-3. `npm run build`.
+### 7.3 Secciones plegables y Flotilla Literaria
 
-Mientras no haya `data-panorama`, la librería ni se descarga. Cuando lo haya,
-se baja recién al acercarse al visor, y la foto recién cuando alguien toca
-"empezar el recorrido" (importante con datos móviles).
-
-Si el recorrido se hace con **Lumi / H5P**, el resultado es otra página HTML que
-va en un `<iframe>`: en ese caso hay que sumar su origen a `frame-src` en
-`vercel.json`.
+Biblio-Interactiva tiene tres `<details>`: Lectura online, Recorrido virtual y
+Flotilla Literaria. `public/js/secciones.js` pide el contenido recién al abrir
+cada una, y un enlace como `biblio-interactiva.html#recorrido-virtual` la abre
+sola. `flotilla-literaria.html` redirige a su sección (`vercel.json`).
 
 ---
 
@@ -739,8 +735,10 @@ qué proporción. Hoy la única imagen real es el logo. Hacen falta:
 
 ### Secciones en preparación
 
-`Flotilla Literaria` y `Sala de Pensamiento` siguen como estaban, con su texto de
-"en preparación". En `Biblio-Interactiva` falta la foto del recorrido 360° (§7.2)
+`Flotilla Literaria` (sección de Biblio-Interactiva) y `Extensión Cultural`
+(blog de publicaciones) siguen "en preparación". `sala-pensamiento.html` y
+`flotilla-literaria.html` ya no existen y redirigen (`vercel.json`). En
+`Biblio-Interactiva` falta el recorrido H5P (§7.2)
 y en Catálogo, los textos del Rincón Pampeano (§4).
 
 ### Ideas para más adelante
