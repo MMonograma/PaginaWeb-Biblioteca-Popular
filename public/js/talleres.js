@@ -163,8 +163,34 @@ function texto(nodo, selector, valor) {
   el.textContent = limpio;
 }
 
-function tarjetaTaller(taller, plantilla) {
+// Las fotos de Drive salen de lh3.googleusercontent.com, que entrega la
+// imagen al ancho que se le pida con "=wNNN": la tarjeta baja una chica y la
+// ficha una grande. Cualquier otra URL se usa tal cual.
+const fotoAncho = (url, ancho) => (/^https:\/\/lh3\.googleusercontent\.com\/d\/[\w-]+$/.test(url) ? `${url}=w${ancho}` : url);
+
+// Pide la foto al ancho indicado; si falla, prueba la dirección original, y
+// si también falla, queda la imagen por defecto.
+function ponerFoto(img, url, ancho) {
+  const intentos = [...new Set([fotoAncho(url, ancho), url])];
+  img.onerror = () => {
+    const siguiente = intentos.shift();
+    if (siguiente) img.src = siguiente;
+    else {
+      img.onerror = null;
+      img.src = FOTO_PREDETERMINADA;
+      img.alt = "";
+    }
+  };
+  img.src = intentos.shift();
+}
+
+function tarjetaTaller(taller, plantilla, indice) {
   const nodo = plantilla.content.cloneNode(true);
+  const ver = nodo.querySelector("[data-ver-taller]");
+  if (ver) {
+    ver.dataset.verTaller = String(indice);
+    ver.setAttribute("aria-label", `Ver detalles del taller ${taller.titulo || "Nuevo taller"}`);
+  }
   if (taller.proximamente) return tarjetaProximamente(taller, nodo);
 
   texto(nodo, "[data-categoria]", taller.categoria);
@@ -178,8 +204,7 @@ function tarjetaTaller(taller, plantilla) {
     // La imagen por defecto ya está en el HTML: sólo se cambia si hay foto.
     // Si la foto falla (enlace roto, archivo privado), vuelve a la de defecto.
     if (taller.foto) {
-      foto.addEventListener("error", () => { foto.src = FOTO_PREDETERMINADA; foto.alt = ""; }, { once: true });
-      foto.src = taller.foto;
+      ponerFoto(foto, taller.foto, 600);
       foto.alt = `Foto del taller ${taller.titulo}`;
     }
   }
@@ -213,8 +238,7 @@ function tarjetaProximamente(taller, nodo) {
 
   const foto = nodo.querySelector("[data-foto]");
   if (foto && taller.foto) {
-    foto.addEventListener("error", () => { foto.src = FOTO_PREDETERMINADA; foto.alt = ""; }, { once: true });
-    foto.src = taller.foto;
+    ponerFoto(foto, taller.foto, 600);
     foto.alt = `Foto del taller ${taller.titulo}`;
   }
 
@@ -231,7 +255,79 @@ function tarjetaProximamente(taller, nodo) {
 }
 
 function renderTalleres(talleres, grilla, plantilla) {
-  grilla.replaceChildren(...talleres.map((t) => tarjetaTaller(t, plantilla)));
+  grilla.replaceChildren(...talleres.map((t, i) => tarjetaTaller(t, plantilla, i)));
+  iniciarFicha(talleres);
+}
+
+// --- Ficha del taller (modal) -------------------------------------------------
+// Sólo en talleres.html. La foto va entera (object-contain), a la izquierda, y
+// los datos a la derecha. Escape, foco atrapado y fondo inerte los da <dialog>.
+
+let talleresEnFicha = [];
+let fichaLista = false;
+
+function iniciarFicha(talleres) {
+  talleresEnFicha = talleres;
+  const dialogo = document.getElementById("ficha-taller");
+  if (fichaLista || !dialogo || typeof dialogo.showModal !== "function") return;
+  fichaLista = true;
+
+  const $ = (sel) => dialogo.querySelector(sel);
+  const titulo = $("#ficha-taller-titulo");
+  const foto = $("[data-ficha-foto]");
+  let disparador = null;
+
+  const poner = (selector, valor) => {
+    const el = $(selector);
+    const limpio = String(valor ?? "").trim();
+    el.textContent = limpio;
+    (el.closest("[data-ficha-fila]") ?? el).classList.toggle("hidden", !limpio);
+  };
+
+  function abrir(taller, origen) {
+    disparador = origen;
+    const nombre = taller.titulo || "Nuevo taller";
+    titulo.textContent = nombre;
+
+    const categoria = $("[data-ficha-categoria]");
+    categoria.className = taller.proximamente ? "badge-proximamente mb-3 self-start" : "badge mb-3 self-start text-[10px]";
+    categoria.textContent = taller.proximamente ? "Próximamente" : taller.categoria;
+    categoria.classList.toggle("hidden", !categoria.textContent);
+
+    poner("[data-ficha-horario]", taller.proximamente ? "" : taller.horario);
+    poner("[data-ficha-tallerista]", taller.tallerista);
+    poner("[data-ficha-descripcion]", taller.descripcion);
+
+    foto.alt = taller.foto ? `Foto del taller ${nombre}` : "";
+    if (taller.foto) ponerFoto(foto, taller.foto, 1600);
+    else {
+      foto.onerror = null;
+      foto.src = FOTO_PREDETERMINADA;
+    }
+
+    const wa = $("[data-ficha-wa]");
+    wa.href = enlaceWhatsApp(taller.whatsapp, nombre);
+    wa.parentElement.classList.toggle("hidden", taller.proximamente);
+
+    dialogo.showModal();
+    titulo.focus();
+  }
+
+  document.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("[data-ver-taller]");
+    const taller = boton && talleresEnFicha[Number(boton.dataset.verTaller)];
+    if (taller) abrir(taller, boton);
+  });
+
+  $("[data-cerrar-ficha]").addEventListener("click", () => dialogo.close());
+  // Clic en el fondo oscuro (fuera de la caja) cierra.
+  dialogo.addEventListener("click", (evento) => {
+    if (evento.target === dialogo) dialogo.close();
+  });
+  dialogo.addEventListener("close", () => {
+    disparador?.focus();
+    disparador = null;
+  });
 }
 
 // --- Punto de entrada -------------------------------------------------------

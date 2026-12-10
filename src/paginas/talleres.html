@@ -26,65 +26,108 @@
 
       <!-- Bloques de carga: reservan el alto de las tarjetas reales para que
            el diseño no salte cuando llegan los datos. -->
-      <div id="talleres-skeleton" class="relative mt-10 grid gap-6 md:grid-cols-2">
-        <div class="skeleton h-64"></div>
-        <div class="skeleton h-64"></div>
-        <div class="skeleton h-64"></div>
-        <div class="skeleton h-64"></div>
+      <div id="talleres-skeleton" class="relative mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="skeleton h-80"></div>
+        <div class="skeleton h-80"></div>
+        <div class="skeleton hidden h-80 lg:block"></div>
         {{LOADER_LIBRO}}
       </div>
 
-      <!-- Dos tarjetas por fila en escritorio, una sola en celular. -->
-      <div id="talleres-grid" class="mt-10 grid gap-6 md:grid-cols-2"></div>
+      <!-- Tres tarjetas por fila en escritorio, dos en tablet, una en celular. -->
+      <div id="talleres-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
 
       <!-- Tarjeta de un taller. Cada data-* es una columna de la hoja:
              data-titulo → titulo          data-horario    → dias_horarios
              data-categoria → categoria    data-tallerista → tallerista
-             data-descripcion → descripcion
+             data-descripcion → descripcion (en la tarjeta se corta a 2 renglones)
              data-foto → foto_url (si está vacía o falla, queda la imagen por defecto)
-             data-wa → contacto_wsp (si está vacía, el WhatsApp general de la biblioteca)
            Si una celda viene vacía, talleres.js saca el elemento entero
-           (data-fila) para que no queden huecos ni etiquetas sueltas. -->
+           (data-fila) para que no queden huecos ni etiquetas sueltas.
+           El botón está en el título y su ::after cubre toda la tarjeta: se
+           toca en cualquier parte y abre la ficha (#ficha-taller) con la foto
+           completa, el detalle y el WhatsApp. -->
       <template id="tpl-taller">
-        <article class="card card-hover flex flex-col overflow-hidden border-biblio-pistachio/40 p-0 dark:border-biblio-moss">
-          <!-- Marco 4:3, la proporción de las fotos de celular y de la mayoría de los
-               flyers. aspect-[4/3] reserva el alto antes de que baje la foto (la
-               tarjeta no salta) y object-cover hace que la imagen llene el marco
-               entero: si la foto tiene otra proporción, se recorta lo que sobra
-               desde el centro, nunca se deforma. -->
+        <article class="card card-hover group relative flex h-full flex-col overflow-hidden border-biblio-pistachio/40 p-0 focus-within:ring-2 focus-within:ring-biblio-moss dark:border-biblio-moss dark:focus-within:ring-biblio-pistachio">
+          <!-- Marco 4:3: reserva el alto antes de que baje la foto y la recorta
+               desde el centro sin deformarla. La foto entera se ve en la ficha. -->
           <div class="aspect-[4/3] overflow-hidden border-b border-biblio-pistachio/40 bg-biblio-pistachio/30 dark:border-biblio-moss dark:bg-biblio-card-dark">
-            <img data-foto src="assets/img/taller-predeterminado.svg" alt="" width="640" height="480"
-                 loading="lazy" decoding="async" class="h-full w-full object-cover">
+            <img data-foto src="assets/img/taller-predeterminado.svg" alt="" width="480" height="360"
+                 loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
           </div>
 
-          <div class="flex flex-1 flex-col p-6">
-            <p data-categoria class="badge mb-3 self-start"></p>
-            <h3 data-titulo class="font-display text-xl font-semibold text-biblio-moss dark:text-biblio-paper"></h3>
+          <div class="flex flex-1 flex-col p-5">
+            <p data-categoria class="badge mb-2 self-start text-[10px]"></p>
+            <h3 class="font-display text-lg leading-snug font-semibold text-biblio-moss dark:text-biblio-paper">
+              <button type="button" data-ver-taller aria-haspopup="dialog"
+                      class="text-left after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:outline-none">
+                <span data-titulo></span>
+              </button>
+            </h3>
 
-            <dl class="mt-3 space-y-1 text-sm">
+            <dl class="mt-2 space-y-0.5 text-sm">
               <div data-fila>
                 <dt class="sr-only">Días y horarios</dt>
                 <dd data-horario class="font-medium text-biblio-charcoal dark:text-biblio-pistachio"></dd>
               </div>
               <div data-fila>
                 <dt class="sr-only">A cargo de</dt>
-                <dd data-tallerista class="text-biblio-charcoal dark:text-biblio-pistachio"></dd>
+                <dd data-tallerista class="muted"></dd>
               </div>
             </dl>
 
-            <p data-descripcion class="mt-4 text-sm text-biblio-charcoal dark:text-biblio-pistachio"></p>
+            <p data-descripcion class="mt-3 line-clamp-2 text-sm text-biblio-charcoal dark:text-biblio-pistachio"></p>
+
+            <span class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-biblio-moss underline-offset-4 group-hover:underline dark:text-biblio-pistachio" aria-hidden="true">
+              Ver detalles &rarr;
+            </span>
+          </div>
+        </article>
+      </template>
+
+      <!-- Ficha del taller: <dialog> nativo (Escape, foco atrapado y fondo
+           inerte vienen del navegador). La foto entera a la izquierda, sin
+           recortar, y los datos a la derecha; en celular, uno debajo del otro.
+           talleres.js la completa al abrirla. -->
+      <dialog id="ficha-taller" class="ficha-libro max-w-5xl" aria-labelledby="ficha-taller-titulo">
+        <div class="relative grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <button type="button" data-cerrar-ficha class="icon-btn absolute top-2 right-2 z-30 bg-biblio-paper/80 dark:bg-biblio-card-dark/80" aria-label="Cerrar ficha del taller">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+
+          <div class="grid place-items-center bg-biblio-pistachio/30 p-3 sm:p-4 dark:bg-biblio-charcoal">
+            <img data-ficha-foto src="assets/img/taller-predeterminado.svg" alt="" decoding="async"
+                 class="max-h-[45dvh] w-auto max-w-full rounded-lg object-contain md:max-h-[calc(100dvh-6rem)]">
+          </div>
+
+          <div class="flex min-w-0 flex-col p-5 sm:p-8">
+            <p data-ficha-categoria class="badge mb-3 self-start text-[10px]"></p>
+            <h2 id="ficha-taller-titulo" tabindex="-1" class="pr-10 font-display text-2xl leading-tight font-bold text-biblio-moss outline-none sm:text-3xl dark:text-biblio-paper"></h2>
+
+            <dl class="mt-4 space-y-3 text-sm">
+              <div data-ficha-fila>
+                <dt class="text-xs font-semibold tracking-[0.2em] text-biblio-moss uppercase dark:text-biblio-pistachio">Días y horarios</dt>
+                <dd data-ficha-horario class="mt-0.5 text-base font-medium text-biblio-charcoal dark:text-biblio-paper"></dd>
+              </div>
+              <div data-ficha-fila>
+                <dt class="text-xs font-semibold tracking-[0.2em] text-biblio-moss uppercase dark:text-biblio-pistachio">A cargo de</dt>
+                <dd data-ficha-tallerista class="mt-0.5 text-base text-biblio-charcoal dark:text-biblio-paper"></dd>
+              </div>
+            </dl>
+
+            <p data-ficha-descripcion class="mt-5 text-sm leading-relaxed text-biblio-charcoal dark:text-biblio-paper/90"></p>
 
             <div class="mt-auto pt-6">
-              <a data-wa href="#" target="_blank" rel="noopener" class="btn btn-primary">
+              <a data-ficha-wa href="#" target="_blank" rel="noopener" class="btn btn-primary">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path>
                 </svg>
                 Consultar por WhatsApp
+                <span class="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
           </div>
-        </article>
-      </template>
+        </div>
+      </dialog>
     </section>
 
     <section class="banda-clara py-16 sm:py-20">

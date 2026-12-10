@@ -164,9 +164,15 @@ saca el ID del archivo y lo convierte a `https://lh3.googleusercontent.com/d/ID`
 el servidor de imágenes de Google, que entrega el archivo directo. Si la foto es
 privada o el enlace está roto, la tarjeta vuelve sola a la imagen por defecto.
 
+Las tarjetas van de a tres por fila y recortan la foto a 4:3 (pedida a 600 px
+de ancho con `=w600`). Al tocar una tarjeta se abre la ficha del taller
+(`#ficha-taller`): la foto entera a la izquierda (a 1600 px) y los datos y el
+botón de WhatsApp a la derecha. En celular, la foto va arriba. Si el tamaño
+pedido falla, se prueba la dirección original antes de la imagen por defecto.
+
 ### 3.4 WhatsApp
 
-El botón "Consultar por WhatsApp" abre un chat con el mensaje ya escrito:
+El botón "Consultar por WhatsApp" (en la ficha del taller) abre un chat con el mensaje ya escrito:
 *«¡Hola! Quisiera consultar por el taller de {titulo} en la Biblioteca.»*
 
 En `contacto_wsp` se puede escribir el número como salga: `2954610340`,
@@ -637,7 +643,8 @@ sitio mantiene la política estricta. `public/vendor/pannellum-2.5.7/` quedó si
 ### 7.3 Secciones plegables y Flotilla Literaria
 
 Biblio-Interactiva tiene tres `<details>`: Lectura online, Recorrido virtual y
-Flotilla Literaria. `public/js/secciones.js` pide el contenido recién al abrir
+Flotilla Literaria. Hay una sola abierta a la vez: al abrir una, se cierran
+las demás. `public/js/secciones.js` pide el contenido recién al abrir
 cada una, y un enlace como `biblio-interactiva.html#recorrido-virtual` la abre
 sola. `flotilla-literaria.html` redirige a su sección (`vercel.json`).
 
