@@ -1,7 +1,15 @@
 {
-  "actualizado": "2026-12-04T17:03-03:00",
+  "actualizado": "2026-12-15T06:06-03:00",
   "perfil": "https://www.instagram.com/bibliotecaedgarmorisoli/",
   "noticias": [
+    {
+      "id": "Dg8XHCwk2z2",
+      "url": "https://www.instagram.com/p/Dg8XHCwk2z2/",
+      "imagen": "/noticias/Dg8XHCwk2z2.jpg",
+      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 14 de diciembre de 2026.",
+      "caption": "🌍💡 ¡Libros para pensar el mundo! Llegaron novedades sobre clima 🌱, igualdad de género 💪, buenas vibras 🌈 y vida saludable ⏳ -Cambiemos el mundo, Greta Thunberg (Lumen): \"Todos los discursos de la joven activista que…",
+      "fecha": "2026-12-14"
+    },
     {
       "id": "DggFGv3EqgW",
       "url": "https://www.instagram.com/p/DggFGv3EqgW/",
@@ -41,14 +49,6 @@
       "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 4 de noviembre de 2026.",
       "caption": "💧🦗 Abuela Grillo: cuando el agua es de todxs, hay que defenderla. Abuela Grillo canta, y cuando canta, llueve. Según una leyenda del pueblo ayoreo, ella es la llamadora del agua. Pero cuando alguien decide apropiarse de…",
       "fecha": "2026-11-04"
-    },
-    {
-      "id": "DeurxoRGQE4",
-      "url": "https://www.instagram.com/p/DeurxoRGQE4/",
-      "imagen": "/noticias/DeurxoRGQE4.jpg",
-      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 20 de octubre de 2026.",
-      "caption": "🎬🤍 El cine también es una forma de encontrarnos, recuperar memorias y poner en común nuestras experiencias y luchas. Este viernes 23 de octubre, la Biblioteca Popular Edgar Morisoli abre sus puertas para una nueva…",
-      "fecha": "2026-10-20"
     }
   ]
 }
