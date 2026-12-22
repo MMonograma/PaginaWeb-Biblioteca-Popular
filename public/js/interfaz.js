@@ -4,6 +4,7 @@
 // ---------------------------------------------------------------------------
 
 import { HORARIOS, DIAS } from "./datos.js";
+import { transicion } from "./efectos.js";
 
 // --- Menú -------------------------------------------------------------------
 
@@ -84,13 +85,16 @@ export function iniciarTema() {
   };
 
   boton.addEventListener("click", () => {
-    const oscuro = document.documentElement.classList.toggle("dark");
-    try {
-      localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
-    } catch {
-      // Sin localStorage el cambio vale solo para esta visita.
-    }
-    sincronizar();
+    // Con un fundido suave entre los dos temas (ver efectos.js).
+    transicion(() => {
+      const oscuro = document.documentElement.classList.toggle("dark");
+      try {
+        localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+      } catch {
+        // Sin localStorage el cambio vale solo para esta visita.
+      }
+      sincronizar();
+    });
   });
 
   sincronizar();

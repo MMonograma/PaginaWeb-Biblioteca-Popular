@@ -259,7 +259,7 @@ function tarjetaLibro(libro) {
 
   return `          <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
                 ${portadaImg}
                 ${tapaDeDiseno(d.titulo, d.autor)}
               </div>
@@ -333,7 +333,7 @@ const fichaLibroHTML = `<dialog id="ficha-libro" class="ficha-libro" aria-labell
 
 // Novedades para el inicio
 const novedadesHTML = `<div class="mt-10">
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  <ul data-magnifica class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 ${NOVEDADES_LITERARIAS.map(tarjetaLibro).join("\n")}
   </ul>
   ${aclaracionPortadas}
@@ -346,7 +346,7 @@ const catalogoHTML = CATALOGO_DESTACADO_PUBLICADO
         const libros = seccion.libros.map(tarjetaLibro).join("\n");
         return `      <div class="mt-12 first:mt-0">
           <h3 class="font-display text-2xl font-bold text-biblio-moss dark:text-biblio-paper">${esc(seccion.seccion)}</h3>
-          <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-magnifica class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
 ${libros}
           </ul>
         </div>`;

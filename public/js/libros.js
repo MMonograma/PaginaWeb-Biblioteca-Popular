@@ -12,6 +12,8 @@
 // devuelve el foco a la tarjeta.
 // ---------------------------------------------------------------------------
 
+import { transicion, imagenLista, imagenVisible, hayTransiciones, cierreConTransicion } from "./efectos.js";
+
 const SIN_SINOPSIS =
   "Todavía no tenemos la sinopsis de este libro. Acercate a la biblioteca o escribinos y te contamos de qué se trata.";
 const BUSCANDO_SINOPSIS = "Buscando la sinopsis…";
@@ -155,6 +157,9 @@ export function iniciarFichasLibros() {
 
   const $ = (sel) => dialogo.querySelector(sel);
   const portada = $("[data-ficha-portada]");
+  const marcoFicha = portada.parentElement;
+  // La tapa de la tarjeta desde la que se abrió: de ahí sale y ahí vuelve.
+  const marcoTarjeta = () => disparador?.closest("article")?.querySelector("[data-marco-tapa]");
   let disparador = null;
   let abierto = null; // id del libro que se está mostrando
 
@@ -198,7 +203,7 @@ export function iniciarFichasLibros() {
     datos.classList.toggle("hidden", !datos.children.length);
   }
 
-  function completar(libro) {
+  function completar(libro, tapaTarjeta) {
     $("#ficha-titulo").textContent = libro.titulo;
     $("[data-ficha-autor]").textContent = libro.autor || "";
     $("[data-ficha-tapa-titulo]").textContent = libro.titulo;
@@ -213,7 +218,9 @@ export function iniciarFichasLibros() {
     categoria.classList.toggle("hidden", !etiqueta);
 
     portada.alt = `Portada de «${libro.titulo}»`;
-    cargarTapa(portada, [libro.portada, ...urlsTapaPorISBN(libro.isbn)], {
+    // La tapa que ya se ve en la tarjeta va primero: está en la memoria del
+    // navegador y aparece al instante.
+    cargarTapa(portada, [tapaTarjeta, libro.portada, ...urlsTapaPorISBN(libro.isbn)], {
       alAgotar: () => {
         if (abierto === libro.id) tapaPorTitulo(libro, portada);
       },
@@ -238,16 +245,26 @@ export function iniciarFichasLibros() {
     }
   }
 
-  abrirFicha = (libro, origen) => {
+  abrirFicha = async (libro, origen) => {
     disparador = origen ?? null;
     abierto = libro.id;
-    completar(libro);
-    if (!dialogo.open) dialogo.showModal();
-    // El foco arranca en el título y no en el botón de cerrar, para que el
-    // lector de pantalla lea la ficha desde el principio.
-    $("#ficha-titulo").setAttribute("tabindex", "-1");
-    $("#ficha-titulo").focus();
+    const marco = marcoTarjeta();
+    const tapaTarjeta = imagenVisible(marco?.querySelector("img"));
+    completar(libro, tapaTarjeta);
     if (libro.pedirDetalle) traerDetalle(libro);
+    if (tapaTarjeta && hayTransiciones()) await imagenLista(portada);
+    if (abierto !== libro.id || dialogo.open) return; // Se tocó otro libro mientras tanto.
+
+    transicion(
+      () => {
+        if (!dialogo.open) dialogo.showModal();
+        // El foco arranca en el título y no en el botón de cerrar, para que el
+        // lector de pantalla lea la ficha desde el principio.
+        $("#ficha-titulo").setAttribute("tabindex", "-1");
+        $("#ficha-titulo").focus();
+      },
+      { desde: marco, hacia: marcoFicha }
+    );
   };
 
   document.addEventListener("click", (evento) => {
@@ -257,12 +274,8 @@ export function iniciarFichasLibros() {
     if (libro) abrirFicha(libro, boton);
   });
 
-  $("[data-cerrar-ficha]").addEventListener("click", () => dialogo.close());
-
-  // Clic en el fondo oscuro (fuera de la caja) cierra.
-  dialogo.addEventListener("click", (evento) => {
-    if (evento.target === dialogo) dialogo.close();
-  });
+  // Botón, Escape o clic en el fondo oscuro: la tapa vuelve a su tarjeta.
+  cierreConTransicion(dialogo, $("[data-cerrar-ficha]"), () => ({ desde: marcoFicha, hacia: marcoTarjeta() }));
 
   dialogo.addEventListener("close", () => {
     abierto = null;

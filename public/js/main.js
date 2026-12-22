@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------------------
 
 import { iniciarMenu, iniciarTema, iniciarAcordeones, pintarEstado, iniciarVarios } from "./interfaz.js";
+import { iniciarEfectos } from "./efectos.js";
 
 // Interfaz común para todas las páginas
 iniciarMenu();
@@ -12,6 +13,7 @@ iniciarTema();
 iniciarAcordeones();
 pintarEstado();
 iniciarVarios();
+iniciarEfectos();
 
 // Loader animado (solo si hay loader en la página)
 if (document.querySelector(".loader-libro")) {

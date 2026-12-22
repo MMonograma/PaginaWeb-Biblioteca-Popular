@@ -81,7 +81,7 @@
         </p>
       </div>
 
-      <ul id="resultados-lista" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></ul>
+      <ul id="resultados-lista" data-magnifica class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></ul>
 
       <div class="mt-8 flex justify-center">
         <button type="button" id="resultados-mas" class="btn btn-secondary hidden">Ver más resultados</button>
@@ -94,7 +94,7 @@
       <template id="tpl-resultado-libro">
         <li class="h-full">
           <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-            <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+            <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
               <img data-tapa alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                    class="invisible absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
               <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">

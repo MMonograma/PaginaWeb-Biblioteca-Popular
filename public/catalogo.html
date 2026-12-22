@@ -23,7 +23,7 @@
     Saltar al contenido
   </a>
 
-  <header class="sticky top-0 z-50 border-b border-biblio-pistachio bg-biblio-paper/95 backdrop-blur-sm dark:border-biblio-moss dark:bg-biblio-charcoal/95">
+  <header class="sticky top-0 z-50 border-b border-biblio-pistachio bg-biblio-paper/85 backdrop-blur-md dark:border-biblio-moss dark:bg-biblio-charcoal/85">
     <div class="relative mx-auto max-w-7xl px-4">
       <div class="flex items-center justify-between gap-4 py-3">
         <a href="index.html" class="flex shrink-0 items-center gap-3">
@@ -44,20 +44,7 @@
             <li><a class="nav-link" href="noticias.html">Noticias</a></li>
             <li><a class="nav-link" href="talleres.html">Talleres</a></li>
             <li><a class="nav-link" href="biblio-interactiva.html">Biblio-Interactiva</a></li>
-            <li class="lg:relative">
-              <button id="proyectos-btn" type="button" aria-expanded="false" aria-controls="proyectos-menu"
-                      class="nav-link w-full justify-between gap-1 lg:w-auto">
-                Proyectos
-                <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-              </button>
-              <ul id="proyectos-menu" class="hidden pl-4 lg:absolute lg:top-full lg:left-0 lg:z-50 lg:mt-1 lg:min-w-60 lg:rounded-xl lg:border lg:border-biblio-pistachio lg:bg-biblio-paper lg:p-2 lg:pl-2 lg:shadow-lg lg:dark:border-biblio-moss lg:dark:bg-biblio-card-dark">
-                <li><a class="nav-link" href="extension-cultural.html">Extensión Cultural</a></li>
-                <li><a class="nav-link" href="flotilla-literaria.html">Flotilla Literaria</a></li>
-                <li><a class="nav-link" href="sala-pensamiento.html">Sala de Pensamiento</a></li>
-              </ul>
-            </li>
+            <li><a class="nav-link" href="extension-cultural.html">Extensión Cultural</a></li>
             <li class="lg:hidden"><a class="nav-link" href="catalogo.html" aria-current="page">Catálogo</a></li>
           </ul>
         </nav>
@@ -151,6 +138,10 @@
         <h2 id="resultados-titulo" class="font-display text-2xl font-bold text-biblio-moss dark:text-biblio-paper">Resultados</h2>
         <p id="resultados-estado" class="muted text-sm" role="status" aria-live="polite"></p>
       </div>
+
+      <!-- Aviso cuando los resultados vienen del catálogo de respaldo (la hoja
+           de Google) porque DigiBepé no respondió. Lo completa catalogo.js. -->
+      <p id="resultados-respaldo" class="mt-4 hidden rounded-xl border border-dashed border-biblio-sage bg-biblio-pistachio/30 px-4 py-3 text-sm text-biblio-charcoal dark:border-biblio-moss dark:bg-biblio-card-dark dark:text-biblio-pistachio"></p>
 
       <div id="resultados-cargando" class="relative mt-6 hidden min-h-48">
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -262,7 +253,7 @@
         </p>
       </div>
 
-      <ul id="resultados-lista" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></ul>
+      <ul id="resultados-lista" data-magnifica class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></ul>
 
       <div class="mt-8 flex justify-center">
         <button type="button" id="resultados-mas" class="btn btn-secondary hidden">Ver más resultados</button>
@@ -275,7 +266,7 @@
       <template id="tpl-resultado-libro">
         <li class="h-full">
           <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-            <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+            <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
               <img data-tapa alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                    class="invisible absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
               <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
@@ -323,11 +314,12 @@
         <div class="mt-10">
       <div class="mt-12 first:mt-0">
           <h3 class="font-display text-2xl font-bold text-biblio-moss dark:text-biblio-paper">Literatura contemporánea</h3>
-          <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-magnifica class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -362,8 +354,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -398,8 +391,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -434,8 +428,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -470,8 +465,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -506,8 +502,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -542,8 +539,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -578,8 +576,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -614,8 +613,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -650,8 +650,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -686,8 +687,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -722,8 +724,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -758,8 +761,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -794,8 +798,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -830,8 +835,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -866,8 +872,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -902,8 +909,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -938,8 +946,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -974,8 +983,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1010,8 +1020,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1046,8 +1057,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1082,8 +1094,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1118,8 +1131,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1154,8 +1168,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1190,8 +1205,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1228,11 +1244,12 @@
         </div>
       <div class="mt-12 first:mt-0">
           <h3 class="font-display text-2xl font-bold text-biblio-moss dark:text-biblio-paper">Terror y Suspenso</h3>
-          <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-magnifica class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1267,8 +1284,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1303,8 +1321,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1339,8 +1358,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1375,8 +1395,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1411,8 +1432,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1447,8 +1469,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1483,8 +1506,9 @@
           </li>
           <li class="h-full">
             <article class="card card-hover group relative flex h-full flex-col overflow-hidden p-0 border-biblio-pistachio/50 dark:border-biblio-moss focus-within:ring-2 focus-within:ring-biblio-moss dark:focus-within:ring-biblio-pistachio">
-              <div class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
-                
+              <div data-marco-tapa class="relative aspect-[2/3] w-full overflow-hidden bg-biblio-pistachio/25 dark:bg-biblio-card-dark border-b border-biblio-pistachio/40 dark:border-biblio-moss">
+                <img data-portada alt="" width="300" height="450" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                     class="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 invisible">
                 <div class="absolute inset-0 flex flex-col justify-between p-4 bg-gradient-to-br from-biblio-pistachio/40 via-biblio-paper/70 to-biblio-pistachio/60 dark:from-biblio-card-dark dark:via-biblio-charcoal dark:to-biblio-card-dark text-left" aria-hidden="true">
                   <div class="flex items-center justify-between opacity-70">
                     <svg class="h-5 w-5 text-biblio-moss dark:text-biblio-pistachio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">

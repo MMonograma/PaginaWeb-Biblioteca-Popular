@@ -528,6 +528,32 @@ Los PNG originales (`hero-bg.png`, `fachada.png`, `fachada-2.png`) y
 
 ---
 
+## 6.3 Efectos visuales
+
+El JavaScript está en `public/js/efectos.js` y los estilos al final de
+`src/input.css`. No usan librerías: se apoyan en la View Transitions API del
+navegador.
+
+| Efecto | Dónde se ve |
+|---|---|
+| **Crossfade** | Al pasar de una página a otra (el encabezado queda quieto), al cambiar entre modo claro y oscuro, y cuando la tapa real de un libro reemplaza a la de diseño |
+| **Shared element** | La tapa o foto de la tarjeta se transforma en la de la ficha y vuelve al cerrar: libros, talleres, noticias y lecturas. También la foto de la fachada, del Inicio a Quiénes Somos |
+| **Magnification** | Las tarjetas de libros crecen cerca del cursor, y hay una lupa sobre la foto en las fichas de talleres y de noticias (sólo con mouse) |
+| **Blur** | Los títulos y las tarjetas entran enfocándose, igual que las fichas, y el encabezado deja ver la página desenfocada por detrás |
+
+- **Con "reducir movimiento" activado** en el sistema, o en un navegador que no
+  tenga esa API, todo funciona igual pero sin animación.
+- **Para sumar la magnificación a otra grilla**: agregarle `data-magnifica`.
+- **Para ajustar la intensidad**: `AUMENTO` en `efectos.js` (0.05 = 5 %) y las
+  duraciones en ms en `input.css`.
+- **Para sacar el fundido entre páginas**: borrar el bloque `@view-transition`
+  de `input.css`.
+
+En Noticias, tocar una foto ahora la abre entera (`#ficha-noticia`): la tarjeta
+la recorta en cuadrado y los afiches verticales no se llegaban a leer.
+
+---
+
 ## 7. Biblio-Interactiva
 
 ### 7.1 Lecturas en línea (cuentos y clásicos en PDF)

@@ -23,7 +23,7 @@
     Saltar al contenido
   </a>
 
-  <header class="sticky top-0 z-50 border-b border-biblio-pistachio bg-biblio-paper/95 backdrop-blur-sm dark:border-biblio-moss dark:bg-biblio-charcoal/95">
+  <header class="sticky top-0 z-50 border-b border-biblio-pistachio bg-biblio-paper/85 backdrop-blur-md dark:border-biblio-moss dark:bg-biblio-charcoal/85">
     <div class="relative mx-auto max-w-7xl px-4">
       <div class="flex items-center justify-between gap-4 py-3">
         <a href="index.html" class="flex shrink-0 items-center gap-3">
@@ -44,20 +44,7 @@
             <li><a class="nav-link" href="noticias.html" aria-current="page">Noticias</a></li>
             <li><a class="nav-link" href="talleres.html">Talleres</a></li>
             <li><a class="nav-link" href="biblio-interactiva.html">Biblio-Interactiva</a></li>
-            <li class="lg:relative">
-              <button id="proyectos-btn" type="button" aria-expanded="false" aria-controls="proyectos-menu"
-                      class="nav-link w-full justify-between gap-1 lg:w-auto">
-                Proyectos
-                <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-              </button>
-              <ul id="proyectos-menu" class="hidden pl-4 lg:absolute lg:top-full lg:left-0 lg:z-50 lg:mt-1 lg:min-w-60 lg:rounded-xl lg:border lg:border-biblio-pistachio lg:bg-biblio-paper lg:p-2 lg:pl-2 lg:shadow-lg lg:dark:border-biblio-moss lg:dark:bg-biblio-card-dark">
-                <li><a class="nav-link" href="extension-cultural.html">Extensión Cultural</a></li>
-                <li><a class="nav-link" href="flotilla-literaria.html">Flotilla Literaria</a></li>
-                <li><a class="nav-link" href="sala-pensamiento.html">Sala de Pensamiento</a></li>
-              </ul>
-            </li>
+            <li><a class="nav-link" href="extension-cultural.html">Extensión Cultural</a></li>
             <li class="lg:hidden"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
           </ul>
         </nav>
@@ -243,7 +230,10 @@
           <!-- aspect-square reserva el espacio antes de que baje la imagen:
                así la tarjeta no cambia de alto y el texto no salta. -->
           <div data-medio class="aspect-square overflow-hidden border-b border-biblio-pistachio/40 bg-biblio-pistachio/30 dark:border-biblio-moss dark:bg-biblio-card-dark">
-            <img data-imagen src="" alt="" width="640" height="640" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            <button type="button" data-ampliar aria-haspopup="dialog" class="block h-full w-full cursor-zoom-in">
+              <img data-imagen src="" alt="" width="640" height="640" loading="lazy" decoding="async"
+                   class="h-full w-full object-cover transition-transform duration-300 hover:scale-105">
+            </button>
           </div>
 
           <div class="flex flex-1 flex-col p-5">
@@ -256,6 +246,31 @@
           </div>
         </article>
       </template>
+
+      <!-- Foto ampliada: la publicación entera, sin recortar y con lupa. La
+           completa noticias.js con los datos de la tarjeta. -->
+      <dialog id="ficha-noticia" class="ficha-libro max-w-5xl" aria-labelledby="ficha-noticia-titulo">
+        <div class="relative grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <button type="button" data-cerrar-ficha class="icon-btn absolute top-2 right-2 z-30 bg-biblio-paper/80 dark:bg-biblio-card-dark/80" aria-label="Cerrar foto ampliada">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+
+          <div class="relative grid place-items-center overflow-hidden bg-biblio-pistachio/30 p-3 sm:p-4 dark:bg-biblio-charcoal">
+            <img data-ficha-foto src="assets/img/taller-predeterminado.svg" alt="" decoding="async"
+                 class="max-h-[60dvh] w-auto max-w-full rounded-lg object-contain md:max-h-[calc(100dvh-6rem)]">
+          </div>
+
+          <div class="flex min-w-0 flex-col p-5 sm:p-8">
+            <h2 id="ficha-noticia-titulo" tabindex="-1" class="pr-10 font-display text-xl leading-tight font-bold text-biblio-moss outline-none sm:text-2xl dark:text-biblio-paper"></h2>
+            <p data-ficha-texto class="mt-4 text-sm leading-relaxed text-biblio-charcoal dark:text-biblio-paper/90"></p>
+            <div class="mt-auto pt-6">
+              <a data-ficha-enlace href="#" target="_blank" rel="noopener" class="btn btn-primary">
+                Ver en Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </dialog>
 
       <p class="muted mt-12 text-center text-sm">
         Seguinos en

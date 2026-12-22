@@ -11,6 +11,7 @@
 // ---------------------------------------------------------------------------
 
 import { esEnlaceSeguro, formatearFecha, fechaISO } from "./fuente-datos.js";
+import { transicion, imagenLista, hayTransiciones, cierreConTransicion, ponerLupa } from "./efectos.js";
 
 const ARCHIVO = "/data/noticias.json";
 const ESPERA_MAXIMA_MS = 8000;
@@ -53,6 +54,9 @@ function tarjetaNoticia(noticia, plantilla) {
     imagen.src = noticia.imagen;
     // "alt" viene del texto alternativo que genera Instagram, si lo hay.
     imagen.alt = String(noticia.alt ?? "").trim();
+    nodo
+      .querySelector("[data-ampliar]")
+      ?.setAttribute("aria-label", `Ampliar la foto de la publicación${legible ? ` del ${legible}` : ""}`);
   } else {
     marco?.remove();
   }
@@ -68,6 +72,54 @@ function tarjetaNoticia(noticia, plantilla) {
   }
 
   return nodo;
+}
+
+// --- Foto ampliada (modal) ----------------------------------------------------
+// La tarjeta recorta la foto en cuadrado; acá se ve entera y con lupa, para
+// poder leer los afiches. Los textos se copian de la misma tarjeta.
+
+function iniciarAmpliacion(grilla) {
+  const dialogo = document.getElementById("ficha-noticia");
+  if (!dialogo || typeof dialogo.showModal !== "function") return;
+
+  const $ = (sel) => dialogo.querySelector(sel);
+  const foto = $("[data-ficha-foto]");
+  const titulo = $("#ficha-noticia-titulo");
+  let disparador = null;
+  const fotoTarjeta = () => disparador?.querySelector("[data-imagen]");
+  ponerLupa(foto, foto.parentElement);
+
+  grilla.addEventListener("click", async (evento) => {
+    const boton = evento.target.closest("[data-ampliar]");
+    if (!boton || dialogo.open) return;
+    disparador = boton;
+    const tarjeta = boton.closest("article");
+    const origen = fotoTarjeta();
+
+    foto.src = origen.src;
+    foto.alt = origen.alt;
+    titulo.textContent = tarjeta.querySelector("[data-titulo]").textContent;
+    $("[data-ficha-texto]").textContent = tarjeta.querySelector("[data-caption]")?.textContent ?? "";
+    const enlace = tarjeta.querySelector("[data-enlace]");
+    $("[data-ficha-enlace]").classList.toggle("hidden", !enlace);
+    if (enlace) $("[data-ficha-enlace]").href = enlace.href;
+
+    if (hayTransiciones()) await imagenLista(foto);
+    if (disparador !== boton || dialogo.open) return;
+    transicion(
+      () => {
+        if (!dialogo.open) dialogo.showModal();
+        titulo.focus();
+      },
+      { desde: origen, hacia: foto }
+    );
+  });
+
+  cierreConTransicion(dialogo, $("[data-cerrar-ficha]"), () => ({ desde: foto, hacia: fotoTarjeta() }));
+  dialogo.addEventListener("close", () => {
+    disparador?.focus();
+    disparador = null;
+  });
 }
 
 async function traerNoticias() {
@@ -104,6 +156,7 @@ export function cargarNoticias() {
         return;
       }
       grilla.replaceChildren(...noticias.map((n) => tarjetaNoticia(n, plantilla)));
+      iniciarAmpliacion(grilla);
       mostrar("noticias-lista", true);
     } catch (error) {
       console.warn("No se pudieron cargar las noticias:", error.message);

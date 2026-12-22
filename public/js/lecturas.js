@@ -18,6 +18,7 @@
 import { HOJA_LECTURAS_CSV, LECTURAS_RESPALDO } from "./datos.js";
 import { filasAObjetos, normalizarFila } from "./csv.js";
 import { idDeDrive, urlDeImagen, urlVisorDrive, urlArchivoDrive, urlMiniaturaDrive } from "./fuente-datos.js";
+import { transicion, imagenVisible, cierreConTransicion } from "./efectos.js";
 
 const ESPERA_MAXIMA_MS = 8000;
 // Cada categoría arranca con INICIALES obras visibles; cada "Ver más" suma
@@ -282,6 +283,8 @@ function iniciarVisor(obras) {
   const $ = (sel) => dialogo.querySelector(sel);
   const iframe = $("[data-visor-iframe]");
   const titulo = $("#visor-titulo");
+  const miniatura = $("[data-visor-tapa]");
+  const marcoTarjeta = () => disparador?.closest("article")?.querySelector("[data-marco-tapa]");
   let disparador = null;
 
   // El load del iframe llega también cuando Drive responde con un error
@@ -307,10 +310,22 @@ function iniciarVisor(obras) {
     mostrar("visor-cargando", true);
     iframe.src = urlVisorDrive(obra.pdf);
 
-    if (!dialogo.open) dialogo.showModal();
-    // El foco va al título y no al botón de cerrar, para que el lector de
-    // pantalla anuncie qué obra se abrió.
-    titulo.focus();
+    // La tapa de la tarjeta viaja hasta la miniatura del encabezado del visor.
+    const tapa = imagenVisible(marcoTarjeta()?.querySelector("img"));
+    if (tapa) miniatura.src = tapa;
+    else miniatura.removeAttribute("src");
+    miniatura.classList.toggle("hidden", !tapa);
+    $("[data-visor-icono]").classList.toggle("sm:block", !tapa);
+
+    transicion(
+      () => {
+        if (!dialogo.open) dialogo.showModal();
+        // El foco va al título y no al botón de cerrar, para que el lector de
+        // pantalla anuncie qué obra se abrió.
+        titulo.focus();
+      },
+      tapa ? { desde: marcoTarjeta(), hacia: miniatura } : {}
+    );
   }
 
   document.addEventListener("click", (evento) => {
@@ -320,12 +335,10 @@ function iniciarVisor(obras) {
     if (obra) abrir(obra, boton);
   });
 
-  $("[data-cerrar-visor]").addEventListener("click", () => dialogo.close());
-
-  // Clic en el fondo oscuro (fuera de la caja) cierra.
-  dialogo.addEventListener("click", (evento) => {
-    if (evento.target === dialogo) dialogo.close();
-  });
+  // Botón, Escape o clic en el fondo oscuro.
+  cierreConTransicion(dialogo, $("[data-cerrar-visor]"), () =>
+    miniatura.hasAttribute("src") ? { desde: miniatura, hacia: marcoTarjeta() } : {}
+  );
 
   dialogo.addEventListener("close", () => {
     iframe.src = "about:blank";

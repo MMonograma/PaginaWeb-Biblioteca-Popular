@@ -290,3 +290,146 @@
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* ==========================================================================
+   EFECTOS: crossfade, shared element, magnification y blur
+   La parte de JavaScript está en public/js/efectos.js. Van fuera de @layer a
+   propósito, para ganarles a las clases de Tailwind de cada elemento.
+   ========================================================================== */
+
+/* Al abrir una ficha se oculta la barra de desplazamiento: esto le guarda el
+   lugar para que la página no se corra de costado. */
+html {
+  scrollbar-gutter: stable;
+}
+/* Ese lugar toma el color del fondo oscurecido, así no queda una franja clara. */
+html:has(dialog[open]) {
+  background-color: #696c65;
+}
+html.dark:has(dialog[open]) {
+  background-color: var(--color-biblio-charcoal);
+}
+
+/* --- Magnification --- */
+.lupa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 13rem; /* igual que LADO_LUPA (208 px) en efectos.js */
+  height: 13rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: var(--color-biblio-paper);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  box-shadow: 0 0 0 3px var(--color-biblio-paper), 0 12px 32px rgb(30 35 32 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+.lupa-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-magnifica] > * {
+    transition: scale 160ms ease-out;
+  }
+  .lupa {
+    transition: opacity 160ms ease-out;
+  }
+
+  /* --- Crossfade: tapa de diseño → tapa real ---
+     "invisible" la pone y la saca el JS cuando la imagen terminó de cargar. */
+  img[data-portada],
+  img[data-tapa] {
+    transition: opacity 450ms ease-out, filter 450ms ease-out, scale 300ms ease-out;
+  }
+  img[data-portada].invisible,
+  img[data-tapa].invisible {
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  /* --- Blur: lo que llega, llega enfocándose --- */
+  .entra-enfocando,
+  .banda-titulo h1,
+  .banda-titulo h1 + p {
+    animation: enfocar 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .banda-titulo h1 + p,
+  .entra-enfocando-2 {
+    animation-delay: 90ms;
+  }
+  .entra-enfocando-3 {
+    animation-delay: 180ms;
+  }
+  #talleres-grid > *,
+  #talleres-destacados > *,
+  #noticias-grid > *,
+  #resultados-lista > *,
+  [data-categoria-grilla] > * {
+    animation: enfocar 450ms ease-out backwards;
+  }
+
+  /* --- Crossfade entre páginas --- */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+  /* El encabezado queda quieto mientras cambia el resto. Sólo entre páginas:
+     dentro de una misma página taparía el fondo de la ficha. */
+  html:not(.vt-local) body > header {
+    view-transition-name: encabezado;
+  }
+  html:not(.vt-local) [data-fachada-destino] {
+    view-transition-name: fachada;
+  }
+  ::view-transition-group(encabezado) {
+    z-index: 2;
+  }
+
+  /* --- Shared element: de la tarjeta a la ficha --- */
+  html.vt-local dialog[open] {
+    view-transition-name: ficha;
+    animation: none;
+  }
+  ::view-transition-group(compartido),
+  ::view-transition-group(fachada) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.3, 0.8, 0.25, 1);
+  }
+  ::view-transition-group(compartido) {
+    z-index: 3;
+  }
+  /* La tarjeta recorta la foto y la ficha la muestra entera: con "cover" la
+     foto se va descubriendo en vez de estirarse. */
+  ::view-transition-image-pair(compartido) {
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+  ::view-transition-old(compartido),
+  ::view-transition-new(compartido),
+  ::view-transition-old(fachada),
+  ::view-transition-new(fachada) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  ::view-transition-new(ficha):only-child {
+    animation: ficha-enfoca 320ms ease-out both;
+  }
+  ::view-transition-old(ficha):only-child {
+    animation: ficha-enfoca 200ms ease-in reverse both;
+  }
+}
+
+@keyframes enfocar {
+  from { opacity: 0; filter: blur(10px); translate: 0 10px; }
+}
+@keyframes ficha-enfoca {
+  from { opacity: 0; filter: blur(14px); scale: 0.97; }
+}

@@ -18,6 +18,7 @@
 import { BIBLIOTECA, HOJA_TALLERES_CSV, TALLERES_RESPALDO } from "./datos.js";
 import { filasAObjetos, normalizarFila } from "./csv.js";
 import { urlDeImagen } from "./fuente-datos.js";
+import { transicion, imagenLista, imagenVisible, hayTransiciones, cierreConTransicion, ponerLupa } from "./efectos.js";
 
 const FOTO_PREDETERMINADA = "assets/img/taller-predeterminado.svg";
 const ESPERA_MAXIMA_MS = 8000;
@@ -276,6 +277,9 @@ function iniciarFicha(talleres) {
   const titulo = $("#ficha-taller-titulo");
   const foto = $("[data-ficha-foto]");
   let disparador = null;
+  let abierto = null; // el taller que se está mostrando
+  const fotoTarjeta = () => disparador?.closest("article")?.querySelector("[data-foto]");
+  ponerLupa(foto, foto.parentElement);
 
   const poner = (selector, valor) => {
     const el = $(selector);
@@ -284,8 +288,9 @@ function iniciarFicha(talleres) {
     (el.closest("[data-ficha-fila]") ?? el).classList.toggle("hidden", !limpio);
   };
 
-  function abrir(taller, origen) {
+  async function abrir(taller, origen) {
     disparador = origen;
+    abierto = taller;
     const nombre = taller.titulo || "Nuevo taller";
     titulo.textContent = nombre;
 
@@ -299,7 +304,18 @@ function iniciarFicha(talleres) {
     poner("[data-ficha-descripcion]", taller.descripcion);
 
     foto.alt = taller.foto ? `Foto del taller ${nombre}` : "";
-    if (taller.foto) ponerFoto(foto, taller.foto, 1600);
+    const chica = imagenVisible(fotoTarjeta());
+    if (taller.foto && chica) {
+      // Arranca con la foto de la tarjeta, que ya está cargada, y pasa a la
+      // grande cuando termina de bajar.
+      foto.onerror = null;
+      foto.src = chica;
+      const grande = new Image();
+      grande.onload = () => {
+        if (abierto === taller) foto.src = grande.src;
+      };
+      grande.src = fotoAncho(taller.foto, 1600);
+    } else if (taller.foto) ponerFoto(foto, taller.foto, 1600);
     else {
       foto.onerror = null;
       foto.src = FOTO_PREDETERMINADA;
@@ -309,8 +325,15 @@ function iniciarFicha(talleres) {
     wa.href = enlaceWhatsApp(taller.whatsapp, nombre);
     wa.parentElement.classList.toggle("hidden", taller.proximamente);
 
-    dialogo.showModal();
-    titulo.focus();
+    if (hayTransiciones()) await imagenLista(foto);
+    if (abierto !== taller || dialogo.open) return;
+    transicion(
+      () => {
+        if (!dialogo.open) dialogo.showModal();
+        titulo.focus();
+      },
+      { desde: fotoTarjeta(), hacia: foto }
+    );
   }
 
   document.addEventListener("click", (evento) => {
@@ -319,12 +342,10 @@ function iniciarFicha(talleres) {
     if (taller) abrir(taller, boton);
   });
 
-  $("[data-cerrar-ficha]").addEventListener("click", () => dialogo.close());
-  // Clic en el fondo oscuro (fuera de la caja) cierra.
-  dialogo.addEventListener("click", (evento) => {
-    if (evento.target === dialogo) dialogo.close();
-  });
+  // Botón, Escape o clic en el fondo oscuro: la foto vuelve a su tarjeta.
+  cierreConTransicion(dialogo, $("[data-cerrar-ficha]"), () => ({ desde: foto, hacia: fotoTarjeta() }));
   dialogo.addEventListener("close", () => {
+    abierto = null;
     disparador?.focus();
     disparador = null;
   });
