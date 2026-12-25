@@ -1,7 +1,15 @@
 {
-  "actualizado": "2026-12-15T06:06-03:00",
+  "actualizado": "2026-12-24T21:57-03:00",
   "perfil": "https://www.instagram.com/bibliotecaedgarmorisoli/",
   "noticias": [
+    {
+      "id": "DhTm5VokVvZ",
+      "url": "https://www.instagram.com/p/DhTm5VokVvZ/",
+      "imagen": "/noticias/DhTm5VokVvZ.jpg",
+      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 23 de diciembre de 2026.",
+      "caption": "",
+      "fecha": "2026-12-23"
+    },
     {
       "id": "Dg8XHCwk2z2",
       "url": "https://www.instagram.com/p/Dg8XHCwk2z2/",
@@ -41,14 +49,6 @@
       "alt": "Video publicado por la Biblioteca Edgar Morisoli el 5 de noviembre de 2026.",
       "caption": "¡Hoy celebramos el nacimiento de Edgar Morisoli! 🌾📖 Un 5 de noviembre nació el poeta que supo nombrar como nadie la memoria, el viento, nuestros ríos y el sentir de la tierra pampeana. En su obra Las manchas, indelebles…",
       "fecha": "2026-11-05"
-    },
-    {
-      "id": "DfVmjOGGZbo",
-      "url": "https://www.instagram.com/p/DfVmjOGGZbo/",
-      "imagen": "/noticias/DfVmjOGGZbo.jpg",
-      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 4 de noviembre de 2026.",
-      "caption": "💧🦗 Abuela Grillo: cuando el agua es de todxs, hay que defenderla. Abuela Grillo canta, y cuando canta, llueve. Según una leyenda del pueblo ayoreo, ella es la llamadora del agua. Pero cuando alguien decide apropiarse de…",
-      "fecha": "2026-11-04"
     }
   ]
 }
