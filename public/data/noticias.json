@@ -1,7 +1,15 @@
 {
-  "actualizado": "2026-12-24T21:57-03:00",
+  "actualizado": "2026-12-29T16:22-03:00",
   "perfil": "https://www.instagram.com/bibliotecaedgarmorisoli/",
   "noticias": [
+    {
+      "id": "DhghaACOVWF",
+      "url": "https://www.instagram.com/p/DhghaACOVWF/",
+      "imagen": "/noticias/DhghaACOVWF.jpg",
+      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 28 de diciembre de 2026.",
+      "caption": "La cultura de los pueblos es el espacio donde la dignidad no se negocia ni se vende. Desde la música, la poesía y las raíces compartidas, América Latina alza su voz en defensa de la autodeterminación y el respeto…",
+      "fecha": "2026-12-28"
+    },
     {
       "id": "DhTm5VokVvZ",
       "url": "https://www.instagram.com/p/DhTm5VokVvZ/",
@@ -41,14 +49,6 @@
       "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 6 de noviembre de 2026.",
       "caption": "¡Se siente la energía de Hawkins en la biblioteca! 🚲💥 Este viernes 6 de noviembre se celebra el Stranger Things Day 🧇, y miren la genialidad que nos dejó Mateo en la sala: ¡un dibujazo tremendo con Vecna, el…",
       "fecha": "2026-11-06"
-    },
-    {
-      "id": "DfYKhWCPuFf",
-      "url": "https://www.instagram.com/reel/DfYKhWCPuFf/",
-      "imagen": "/noticias/DfYKhWCPuFf.jpg",
-      "alt": "Video publicado por la Biblioteca Edgar Morisoli el 5 de noviembre de 2026.",
-      "caption": "¡Hoy celebramos el nacimiento de Edgar Morisoli! 🌾📖 Un 5 de noviembre nació el poeta que supo nombrar como nadie la memoria, el viento, nuestros ríos y el sentir de la tierra pampeana. En su obra Las manchas, indelebles…",
-      "fecha": "2026-11-05"
     }
   ]
 }
