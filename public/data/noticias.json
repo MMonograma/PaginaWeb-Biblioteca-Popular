@@ -1,7 +1,15 @@
 {
-  "actualizado": "2026-12-29T16:22-03:00",
+  "actualizado": "2026-12-30T22:25-03:00",
   "perfil": "https://www.instagram.com/bibliotecaedgarmorisoli/",
   "noticias": [
+    {
+      "id": "DhlpxySzHM2",
+      "url": "https://www.instagram.com/reel/DhlpxySzHM2/",
+      "imagen": "/noticias/DhlpxySzHM2.jpg",
+      "alt": "Video publicado por la Biblioteca Edgar Morisoli el 30 de diciembre de 2026.",
+      "caption": "Gracias por ser parte de nuestra comunidad lectora, por compartir historias, encuentros y momentos. Creemos en la importancia de defender la cultura de nuestros pueblos, de cultivar la lectura y de encontrar en los…",
+      "fecha": "2026-12-30"
+    },
     {
       "id": "DhghaACOVWF",
       "url": "https://www.instagram.com/p/DhghaACOVWF/",
@@ -41,14 +49,6 @@
       "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 20 de noviembre de 2026.",
       "caption": "📚 Nuevos libros se suman a nuestra Biblioteca. Agradecemos al Sr. Mariano Oliveto, docente de la @unlpam_ , la generosa donación de dos obras fundamentales de la literatura argentina: La gran aldea, de Lucio V. López, y…",
       "fecha": "2026-11-20"
-    },
-    {
-      "id": "DfafkwvmVcc",
-      "url": "https://www.instagram.com/p/DfafkwvmVcc/",
-      "imagen": "/noticias/DfafkwvmVcc.jpg",
-      "alt": "Foto publicada por la Biblioteca Edgar Morisoli el 6 de noviembre de 2026.",
-      "caption": "¡Se siente la energía de Hawkins en la biblioteca! 🚲💥 Este viernes 6 de noviembre se celebra el Stranger Things Day 🧇, y miren la genialidad que nos dejó Mateo en la sala: ¡un dibujazo tremendo con Vecna, el…",
-      "fecha": "2026-11-06"
     }
   ]
 }
